@@ -110,7 +110,8 @@ Each photo also gets a **caption** (#46): one line saying what it shows, e.g. "c
 or "white crumpled sheet, likely a wet wipe". It is a free-text field on the review page (`c` to edit), pre-filled with
 Claude's caption from `suggestions.csv`, saved in `labels.csv` with the decision and exported to `sources.csv`. Captions
 help with phase 2 (J-codes), with looking at the model's errors, and with saying in the model card what a set contains.
-`--captions` shows the photos already reviewed, starting at the first with no caption.
+`--captions` shows the photos already reviewed, starting at the first with no caption. For those, `suggestions.csv`
+has rows with a caption only (no status), which pre-fill the caption and change nothing else.
 
 `benchmark.py` scores the exported set as two benchmarks, `commons large studio` and `commons large outdoor`.
 Its 3 photos with no class (food waste) have a J-code only and are left out until phase 2.
