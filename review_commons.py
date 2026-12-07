@@ -15,7 +15,8 @@ Each photo also has a caption (#46): one line saying what it shows ("crushed Coc
 pre-filled with the saved caption or else Claude's. Edit it with c (Enter or Esc to finish); it is saved with the
 decision and exported to sources.csv.
 
-Keys:  Enter      accept as pre-filled (class, J-code, studio or outdoor), go to the next photo
+Keys:  Enter      keep the pre-filled decision (accept with its class, J-code and setting; or keep a rejection
+                  or several materials), go to the next photo
        s / o      accept as studio / outdoor, go to the next photo
        1-6, 0     class: cardboard, glass, metal, paper, plastic, trash; 0 = none of them (ambiguous)
        j          edit the J-code (type a code or words from its name, Enter to confirm)
@@ -316,7 +317,7 @@ function show() {
   $("state").innerHTML = (l ? `<span class="status ${l.status}">${l.status}</span>${l.setting ? " · " + l.setting : ""}` : "not reviewed") +
     (s && s.status ? `<br>Claude: ${esc([s.status, s.label, s.jcode, s.setting].filter(Boolean).join(" · "))} (${esc(s.confidence)}): ${esc(s.reason)}` : "");
   $("mode").textContent = showAll ? "only Claude's suggested photos" : "every photo";
-  $("asis").innerHTML = "<kbd>Enter</kbd> " + (prefilled() === "multiple" ? "confirm: several materials" : "accept as pre-filled");
+  $("asis").innerHTML = "<kbd>Enter</kbd> " + (prefilled() === "multiple" ? "confirm: several materials" : prefilled() === "rejected" ? "keep: rejected" : "accept as pre-filled");
   $("jcode").value = cur.jcode; $("caption").value = cur.caption; draw(); tally();
   const next = D.candidates[step(i, 1)]; if (next) new Image().src = `/img/${next.id}.jpg`;
 }
@@ -363,9 +364,11 @@ $("studio").onclick = () => decide("accepted", "studio");
 $("outdoor").onclick = () => decide("accepted", "outdoor");
 $("reject").onclick = () => decide("rejected");
 $("multiple").onclick = () => decide("multiple");
-// Enter keeps the pre-filled decision: several materials if that is what was suggested or saved, else accept
+// Enter keeps the pre-filled decision: several materials or rejected if that is what was suggested or saved, else
+// accept (a saved rejection used to become an accepted photo with no class)
 const prefilled = () => { const c = D.candidates[i], l = D.labels[c.id]; return (l || D.suggestions[c.id] || {}).status; };
-const asis = () => prefilled() === "multiple" ? decide("multiple") : decide("accepted", cur.setting || "studio");
+const asis = () => prefilled() === "multiple" ? decide("multiple") : prefilled() === "rejected" ? decide("rejected")
+  : decide("accepted", cur.setting || "studio");
 $("asis").onclick = asis;
 $("jcode").addEventListener("change", () => { cur.jcode = findJcode($("jcode").value); $("jcode").value = cur.jcode; draw(); });
 $("caption").addEventListener("input", () => { cur.caption = $("caption").value; });
