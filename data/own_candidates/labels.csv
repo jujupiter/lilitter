@@ -49,7 +49,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261126192618,accepted,plastic,J241,outdoor,2026-12-07T09:44:45Z,,"blue plastic container with a strip of tape, on grass"
 20261126192644,accepted,paper,J158,outdoor,2026-12-07T09:44:45Z,,crumpled white tissue or paper towel on concrete by leaves
 20261126192736,accepted,paper,J156,outdoor,2026-12-07T09:44:45Z,,flaking light-blue painted paper or card on asphalt
-20261126192746,accepted,trash,J158,outdoor,2026-12-07T09:44:56Z,,white flat insole-shaped piece on soil among weeds
+20261126192746,accepted,paper,J158,outdoor,2026-12-07T09:44:56Z,,white flat insole-shaped piece on soil among weeds
 20261126192750,accepted,trash,J79,outdoor,2026-12-07T09:44:57Z,,torn light-blue plastic film on soil
 20261126192814,accepted,paper,J156,outdoor,2026-12-07T09:44:57Z,,torn white paper among grass
 20261126192821,accepted,paper,J156,outdoor,2026-12-07T09:44:57Z,,torn dirty white paper among grass
@@ -339,3 +339,10 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130190051,accepted,paper,J245,outdoor,2026-12-07T09:45:25Z,,round white plate with a ribbed rim on gravel
 20261130190123,accepted,plastic,J227,outdoor,2026-12-07T09:45:25Z,,crushed clear plastic cup among rubble
 20261130190154,accepted,plastic,J241,outdoor,2026-12-07T09:45:25Z,,broken black plastic pipe fitting in two pieces on asphalt
+20261130184450,multiple,,,,2026-12-07T09:59:53Z,,sour sweets packet with a political flyer and other scraps by a kerb
+20261130184629,multiple,,,,2026-12-07T09:59:56Z,,jerky wrapper and a clear plastic straw by a kerb
+20261130184823,multiple,,,,2026-12-07T09:59:58Z,,"paper food wrapper, a blue packet and white scraps among leaves"
+20261130184854,multiple,,,,2026-12-07T10:00:01Z,,"crumpled brown paper, a tissue and a plastic wrapper among leaves"
+20261130185035,multiple,,,,2026-12-07T10:00:02Z,,"newspaper, a blue plastic wrapper and a small wrapper among weeds"
+20261130185045,multiple,,,,2026-12-07T10:00:02Z,,"tissue, foil wrapper, clear film and a small wrapper in a gutter"
+20261130185351,multiple,,,,2026-12-07T10:00:03Z,,"plastic film, foil and packets along a fence"
