@@ -1,230 +1,230 @@
-id,status,label,jcode,setting,confidence,reason
-20261126191449,accepted,trash,J4,outdoor,high,small clear plastic bag (cable-tie packet); film goes to trash; a cigarette butt at its top
-20261126192149,accepted,trash,J79,outdoor,medium,clear plastic film fragment on grass
-20261126192155,accepted,trash,J237,outdoor,medium,looks like a wet wipe (textured non-woven); could be a tissue (paper J158)
-20261126192644,accepted,paper,J158,outdoor,medium,tissue or paper towel
-20261126193025,accepted,paper,J158,outdoor,medium,crumpled tissue
-20261126193031,accepted,paper,J158,outdoor,medium,degraded tissue
-20261126193053,accepted,cardboard,J245,outdoor,medium,Big Mac paperboard clamshell box (food container): cardboard or trash if food-soiled
-20261126193109,accepted,paper,J158,outdoor,low,tissue or wet wipe (J237 if wipe)
-20261126193133,accepted,paper,J158,outdoor,low,black paper straw and its printed paper sleeve; check material
-20261126193320,accepted,metal,J177,outdoor,medium,crumpled aluminium foil; a rusty ring nearby
-20261126193425,accepted,plastic,J79,outdoor,medium,rigid clear plastic packaging piece with hang hole
-20261126193637,accepted,trash,J30,outdoor,high,Extra gum wrapper (gum wrappers -> trash J30 as in batch 2); a shoe in the corner
-20261126193813,accepted,paper,J156,outdoor,high,white paper or card piece
-20261126195219,accepted,trash,J252,outdoor,medium,clear single-use plastic glove; thin film -> trash; single-use gloves (film or rubber) -> trash
-20261126195238,accepted,trash,J252,outdoor,medium,clear single-use plastic glove; thin film -> trash; single-use gloves (film or rubber) -> trash
-20261126195318,accepted,trash,J252,outdoor,low,sandy light-blue glove or film; J79 if film; single-use gloves (film or rubber) -> trash
-20261126200242,accepted,paper,J158,outdoor,medium,"crumpled tissue, small in frame"
-20261126200258,accepted,paper,J158,outdoor,medium,crumpled tissue
-20261126200504,accepted,paper,J156,outdoor,high,folded piece of paper with handwriting
-20261126200951,accepted,trash,J79,outdoor,medium,wad of clear plastic film stuck between boards
-20261129133246,accepted,trash,J3,outdoor,medium,torn printed plastic shopping bag; film -> trash
-20261129133253,accepted,trash,J30,outdoor,high,Extra gum wrapper
-20261129133308,accepted,trash,J244,outdoor,high,paper coffee cup with its plastic lid (paper cups -> trash)
-20261129133326,accepted,trash,J244,outdoor,high,paper coffee cup with its plastic lid (paper cups -> trash)
-20261129133333,accepted,trash,J30,outdoor,high,Extra gum wrapper
-20261129133343,accepted,trash,J79,outdoor,medium,"clear plastic film piece, hard to see in the grass"
-20261129133516,accepted,trash,J30,outdoor,high,crisp packet
-20261129133523,accepted,trash,J30,outdoor,high,crisp packet
-202611291337130,accepted,plastic,J79,outdoor,low,small blue triangular piece: plastic or paper?
-20261129133855,accepted,trash,J30,outdoor,medium,red and white sweet wrapper or sachet strip
-20261129134012,accepted,cardboard,J158,outdoor,medium,"small yellow paperboard packet (Japanese product), torn open"
-20261129134015,accepted,trash,J82,outdoor,low,flat white piece: foam (J82) or hard plastic (plastic J79)?
-20261129134022,accepted,trash,J237,outdoor,medium,wet wipe (textured non-woven); could be a tissue
-20261129134036,accepted,paper,J156,outdoor,high,printed paper piece
-20261129134245,accepted,glass,J200,outdoor,high,Jameson miniature glass bottle
-20261129134302,accepted,metal,J178,outdoor,medium,red metal screw cap seen from inside (white liner)
-20261129134309,accepted,metal,J178,outdoor,high,red metal screw cap
-20261129134319,accepted,metal,J175,outdoor,high,two drink cans (same material)
-20261129134329,accepted,trash,J30,outdoor,high,green crisp packet
-20261129134332,accepted,trash,J30,outdoor,medium,snack wrapper (printed film and foil)
-20261129134447,accepted,trash,J79,outdoor,medium,crumpled light-blue plastic film (bag or glove piece)
-20261129134844,accepted,trash,J79,outdoor,low,weathered translucent crinkled plastic piece: film (trash) or thin rigid plastic?
-20261129135013,accepted,plastic,J79,outdoor,medium,"broken clear rigid plastic, maybe a cup lid (J227)"
-20261129135037,accepted,plastic,,outdoor,low,black woven plastic mesh (weed mat or shade cloth): no clear J-code
-20261129135049,accepted,plastic,,outdoor,low,black woven plastic mesh (weed mat or shade cloth): no clear J-code
-20261129135101,accepted,paper,J158,outdoor,low,grey degraded tissue or paper; small teal plastic bit nearby
-20261129135116,accepted,plastic,J242,outdoor,medium,pink frayed plastic string (could be textile)
-20261129135248,accepted,plastic,J227,outdoor,medium,black plastic takeaway cup lid
-20261129135300,accepted,metal,J174,outdoor,high,Rexona aerosol deodorant can
-20261129135306,accepted,metal,J174,outdoor,high,Rexona aerosol deodorant can (same can as the previous photo)
-20261129135327,accepted,plastic,J241,outdoor,medium,broken grey plastic disc (sprinkler or fitting part)
-20261129135411,accepted,plastic,,outdoor,low,clear plastic tube and its printed plastic wrapper; half hidden
-20261129135428,accepted,plastic,J23,outdoor,medium,white plastic cap (J21 if from a drink)
-20261129135519,accepted,plastic,J79,outdoor,medium,piece of corrugated plastic sheet (coreflute)
-20261129135538,accepted,trash,J79,outdoor,low,"grey film piece with a white patch: film, or a plaster (J211)?"
-20261129135739,accepted,plastic,J241,outdoor,low,"black tube piece: plastic, or rubber (trash J134)?"
-20261129135745,accepted,plastic,J241,outdoor,low,black tube piece (same as previous): plastic or rubber?
-20261129135825,accepted,glass,J208,outdoor,high,brown glass shard (bottle)
-20261129135829,accepted,glass,J208,outdoor,medium,"brown glass shard (bottle), photo partly out of focus"
-20261129140014,accepted,trash,J79,outdoor,medium,clear plastic film or small bag (J4)
-20261129140015,accepted,trash,J79,outdoor,medium,"clear plastic film or small bag (J4), likely the same item as the previous photo"
-20261129140030,accepted,trash,J30,outdoor,high,Carman's snack bar wrapper
-20261129140201,accepted,trash,J30,outdoor,medium,"small purple sweet wrapper, small in frame"
-20261129140652,accepted,plastic,J242,outdoor,medium,blue frayed plastic string or cord
-20261129141023,accepted,trash,J211,outdoor,medium,adhesive plaster (plastic medical item)
-20261129141111,accepted,paper,J158,outdoor,high,folded Coles receipt
-20261129141310,accepted,trash,,outdoor,low,empty sealed sachet and a clear film scrap; no clear J-code
-20261129141457,accepted,trash,J30,outdoor,low,small crumpled white or foil wrapper; metal J177 if plain foil
-20261129141516,accepted,trash,,outdoor,medium,YoPRO yoghurt pouch with spout cap (multilayer film): no clear J-code
-20261129141602,accepted,trash,J4,outdoor,medium,clear small plastic bag with printed strip
-20261129141605,accepted,trash,J30,outdoor,high,Vicks lozenge wrapper
-20261129141609,accepted,paper,J156,outdoor,high,white paper sheet piece
-20261129141617,accepted,paper,J156,outdoor,medium,flat white paper or napkin piece
-20261129141620,accepted,paper,J158,outdoor,medium,crumpled tissue
-20261129141629,accepted,trash,J30,outdoor,low,red and white wrapper strip with barcode (straw or sweet wrapper?)
-20261129141649,accepted,paper,J156,outdoor,low,"crumpled paper with blue print, or tissue"
-20261129141650,accepted,paper,J158,outdoor,medium,crumpled tissue
-20261129141658,accepted,paper,J158,outdoor,medium,printed card label from a pet store toy (rubber ball)
-20261129141702,accepted,trash,J79,outdoor,low,printed pet store label with hang hole: plastic film or paper?
-20261129141710,accepted,trash,J152,outdoor,high,crushed Manchester cigarette packet (cigarette packets -> trash)
-20261129141717,accepted,trash,J152,outdoor,high,crushed Manchester cigarette packet (same as previous photo)
-20261129141726,accepted,plastic,J100,outdoor,medium,Cellufresh single-dose eye drop vial
-20261129141730,accepted,plastic,J100,outdoor,medium,Cellufresh single-dose eye drop vial (same as previous)
-20261129141736,accepted,plastic,J93,outdoor,medium,"thin white plastic strip, likely a cable tie"
-20261129141746,accepted,plastic,J23,outdoor,medium,white plastic cap seen from inside
-20261129141750,accepted,trash,J27,outdoor,medium,"cigarette butt, photo out of focus"
-20261129141751,accepted,trash,J27,outdoor,high,cigarette butt with filter
-20261129143444,accepted,trash,J30,outdoor,high,yellow sweet or gum wrapper (10 pieces)
-20261129143446,accepted,trash,J27,outdoor,high,cigarette butt in a gutter; corner of a wrapper at the edge
-20261129143449,accepted,trash,J30,outdoor,high,yellow sweet or gum wrapper (same as before)
-20261129143505,accepted,plastic,J242,outdoor,low,knotted fluorescent plastic tape or ribbon: string (J242) or film (trash J79)?
-20261129143619,accepted,trash,J87,outdoor,low,clear tape stuck to a drain grate with a scrap on it
-20261129191157,accepted,paper,J158,outdoor,high,printed flyer card
-20261130183821,accepted,trash,J4,outdoor,low,knotted small plastic bag with something inside; partly hidden
-20261130183834,accepted,paper,J158,outdoor,medium,crumpled tissue and a small torn piece
-20261130183908,accepted,trash,J25,outdoor,high,cigarette packet cellophane with red tear strip
-20261130183910,accepted,trash,J27,outdoor,high,cigarette butt
-20261130184114,accepted,trash,,outdoor,medium,silica gel desiccant sachet: no clear J-code
-202611301841221,accepted,plastic,J227,outdoor,medium,broken clear hard plastic cup or lid
-20261130184129,accepted,plastic,J241,outdoor,high,red plastic bread bag clip
-20261130184136,accepted,cardboard,J156,outdoor,low,white card cut-out piece with bits of brown cardboard
-20261130184147,accepted,glass,J208,outdoor,high,several clear glass shards (same material)
-20261130184156,accepted,plastic,J79,outdoor,medium,clear rigid plastic piece (could be glass)
-20261130184207,accepted,paper,J158,outdoor,high,printed shop price sign (House of Wellness)
-202611301842281,accepted,plastic,J227,outdoor,medium,flattened clear plastic cup lid
-202611301842311,accepted,plastic,J79,outdoor,low,black plastic fragment or tube
-20261130184234,accepted,trash,,outdoor,medium,green and white powder stick sachet (film): no clear J-code
-20261130184251,accepted,plastic,J227,outdoor,medium,flattened translucent plastic cup lid
-20261130184304,accepted,plastic,J227,outdoor,medium,crushed clear plastic cup or lid
-20261130184319,accepted,plastic,J227,outdoor,medium,flattened Chatime plastic cup with its sealing film
-20261130184323,accepted,plastic,J227,outdoor,medium,flattened white plastic cup lid
-20261130184326,accepted,trash,J30,outdoor,low,small crushed black and silver packet: wrapper or cigarette packet?
-20261130184336,accepted,paper,J156,outdoor,medium,torn white paper or napkin
-20261130184346,accepted,trash,,outdoor,medium,foil party balloon (J125 is rubber balloons): no clear J-code
-20261130184354,accepted,paper,J147,outdoor,medium,white printed paper bag in bushes (could be plastic)
-20261130184404,accepted,plastic,J227,outdoor,high,clear dome plastic cup lid
-202611301844131,accepted,plastic,J227,outdoor,medium,broken clear plastic cup lid
-20261130184417,accepted,paper,J245,outdoor,low,crumpled food wrapper with yellow stripes: waxed or lined (trash)?
-20261130184427,accepted,paper,J245,outdoor,low,"degraded round white plate or lid: paper, or foam (trash J224)?"
-20261130184439,accepted,trash,J237,outdoor,low,"flattened grey fibrous piece, likely a wet wipe"
-20261130184444,accepted,metal,J175,outdoor,high,crushed Coca-Cola Zero can
-20261130184450,multiple,,,,high,sour sweets packet (trash) with a printed flyer (paper) and other scraps
-20261130184456,accepted,plastic,J225,outdoor,medium,clear rectangular plastic food container lid; a pink wrapper at the corner
-20261130184459,accepted,paper,J156,outdoor,medium,flattened weathered paper
-20261130184508,accepted,trash,,outdoor,medium,Kleenex pocket tissue pack wrapper (plastic film): no clear J-code
-20261130184519,accepted,paper,J158,outdoor,high,LYLAC clothing hang tag (card)
-20261130184529,accepted,plastic,J32,outdoor,medium,pink plastic toy watch
-20261130184541,accepted,paper,J158,outdoor,low,large crumpled paper towel or tissue
-20261130184548,accepted,cardboard,J148,outdoor,high,flattened corrugated cardboard piece
-20261130184552,accepted,paper,J158,outdoor,high,Ryobi product card
-20261130184559,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?"
-20261130184602,accepted,paper,J158,outdoor,medium,crumpled tissue or paper towel; cardboard strip at the edge
-20261130184605,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?"
-20261130184608,accepted,trash,J79,outdoor,low,"clear plastic film wrapped round something dark, in plants"
-20261130184611,accepted,paper,J156,outdoor,low,white degraded paper or card piece under plants
-20261130184615,accepted,plastic,J241,outdoor,low,"white rounded plastic piece, partly hidden by plants"
-20261130184619,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?"
-20261130184624,accepted,cardboard,J156,outdoor,low,sodden degraded paper or cardboard
-20261130184629,multiple,,,,high,jerky wrapper (trash) and a clear plastic straw (plastic)
-20261130184632,accepted,cardboard,J158,outdoor,low,blue tube: cardboard tube or rolled plastic?
-20261130184636,accepted,paper,J158,outdoor,low,tissue with a brown paper scrap
-20261130184639,accepted,paper,J156,outdoor,medium,crumpled stained paper (napkin or bag)
-20261130184646,accepted,trash,J3,outdoor,medium,thin white plastic shopping bag; a small label or sachet beside it
-20261130184652,accepted,plastic,J8,outdoor,medium,crushed clear plastic water bottle without cap (looks > 0.5 l)
-20261130184654,accepted,plastic,J227,outdoor,high,clear dome plastic cup lid
-20261130184705,accepted,plastic,J79,outdoor,medium,white thin rigid plastic triangle piece
-20261130184707,accepted,trash,J100,outdoor,medium,empty pill blister pack (plastic and foil -> trash)
-20261130184710,accepted,trash,J100,outdoor,medium,empty pill blister pack (same as previous)
-20261130184719,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (Full Cream); milk counted as a drink
-20261130184722,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous)
-20261130184737,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous)
-20261130184745,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous)
-20261130184751,accepted,cardboard,J148,outdoor,high,"smoke alarm cardboard box, flattened"
-20261130184753,accepted,plastic,J241,outdoor,low,"round white lid, looks glossy plastic: lid or plate?"
-20261130184800,accepted,cardboard,J148,outdoor,low,weathered folded cardboard piece
-20261130184803,accepted,trash,J4,outdoor,low,"crumpled green plastic bag, maybe a dog waste bag (J101)"
-20261130184806,accepted,trash,J30,outdoor,high,pink sweet wrapper
-20261130184812,accepted,trash,J79,outdoor,medium,torn blue plastic film with dirt
-20261130184815,accepted,metal,J177,outdoor,high,flattened aluminium foil with a yellow paint mark
-20261130184823,multiple,,,,high,"paper food wrapper, a blue packet and white paper or plastic among leaves"
-20261130184836,accepted,paper,J156,outdoor,medium,crumpled weathered white paper
-20261130184844,accepted,paper,J156,outdoor,low,brown stained paper (bag or napkin) under leaves
-20261130184854,multiple,,,,medium,"crumpled brown paper, a tissue and a plastic wrapper"
-20261130184858,accepted,metal,J177,outdoor,low,crumpled foil under leaves (could be white paper)
-20261130184913,accepted,paper,J245,outdoor,low,torn printed paper food wrapper: waxed or lined (trash)?
-20261130184924,accepted,trash,J82,outdoor,medium,dirty white foam piece (or card)
-20261130184930,accepted,trash,J245,outdoor,medium,crushed yellow and red paper food cup (noodle or soup cup): lined paper -> trash
-20261130184938,accepted,trash,J245,outdoor,medium,crushed paper food cup (same as previous)
-20261130184942,accepted,trash,J82,outdoor,high,white polystyrene foam slab
-20261130185004,accepted,glass,,outdoor,medium,"many tiny broken glass pieces (under 2.5 cm, so not J208)"
-20261130185010,accepted,metal,J178,outdoor,high,can ring pull with its seal disc
-20261130185023,accepted,metal,J177,outdoor,high,flattened aluminium foil
-20261130185035,multiple,,,,high,"newspaper or paper, a blue plastic wrapper and a small wrapper"
-20261130185038,accepted,paper,J156,outdoor,low,grey degraded paper sheet (or non-woven wipe)
-20261130185045,multiple,,,,high,"tissue, foil wrapper, clear film and a small wrapper"
-20261130185051,accepted,paper,J158,outdoor,low,long white strip of paper towel; a film scrap at the right edge
-20261130185054,accepted,paper,J158,outdoor,low,long white strip of paper towel (same as previous)
-20261130185112,accepted,trash,J30,outdoor,high,Quelch ice block wrapper
-20261130185119,accepted,trash,J3,outdoor,low,long printed pink and white plastic film (bag or tape)
-20261130185126,accepted,plastic,J227,outdoor,medium,flattened translucent plastic cup lid
-20261130185139,accepted,plastic,J225,outdoor,high,rectangular plastic takeaway container
-20261130185156,accepted,paper,J158,outdoor,medium,dirty crumpled napkin or tissue
-20261130185204,accepted,cardboard,J148,outdoor,low,sodden cardboard strips with plastic tape
-20261130185208,accepted,paper,J158,outdoor,medium,crumpled napkin or tissue
-20261130185217,accepted,trash,J4,outdoor,medium,clear plastic bag with a suffocation warning
-20261130185229,accepted,plastic,J227,outdoor,high,black plastic coffee cup lid
-20261130185238,accepted,trash,J4,outdoor,high,clear zip-lock bag
-20261130185241,accepted,plastic,J225,outdoor,medium,clear rectangular plastic food container lid
-20261130185325,accepted,paper,J156,outdoor,low,"white paper strips (or masking tape, J87)"
-20261130185333,accepted,cardboard,J245,outdoor,medium,vegan burger paperboard box; a paper wrapper under it
-20261130185339,accepted,cardboard,J245,outdoor,medium,crushed burger paperboard box (same brand)
-20261130185351,multiple,,,,high,"film, foil and packets along a fence"
-20261130185356,accepted,cardboard,J148,outdoor,medium,flat piece of brown cardboard
-202611301854031,accepted,trash,,outdoor,low,snack wrapper and clear film in the grass (both trash)
-202611301854101,accepted,paper,J147,outdoor,low,torn orange and white paper food bag or carton
-20261130185419,accepted,plastic,J79,outdoor,medium,broken pink plastic piece
-20261130185504,accepted,plastic,J21,outdoor,medium,red plastic bottle cap
-20261130185513,accepted,trash,J252,outdoor,high,black single-use nitrile glove; single-use gloves (film or rubber) -> trash
-20261130185517,accepted,paper,J158,outdoor,high,op shop price tag (card)
-20261130185525,accepted,trash,J165,outdoor,medium,wooden disposable fork (wood -> trash; J165 chip forks)
-20261130185531,accepted,trash,J4,outdoor,medium,clear plastic bag with a label
-20261130185543,accepted,trash,,outdoor,low,small round seal or lid with a blue rim: foil (metal J177) or plastic?
-20261130185558,accepted,trash,J145,outdoor,medium,blue and white wavy cleaning cloth (non-woven)
-20261130185607,accepted,plastic,J227,outdoor,medium,broken clear plastic cup or lid
-20261130185618,accepted,paper,,outdoor,medium,fast-food paper bags and a burger wrapper (several paper items)
-20261130185635,accepted,cardboard,J148,outdoor,high,flattened Oreo multipack cardboard box
-20261130185640,accepted,trash,J257,outdoor,high,polystyrene foam produce box
-20261130185645,accepted,paper,J156,outdoor,low,"small white pieces in plants, hard to see: reject?"
-20261130185652,accepted,glass,,outdoor,medium,many small broken glass pieces by the kerb
-20261130185700,accepted,plastic,J236,outdoor,medium,plastic dental floss pick
-20261130185707,accepted,paper,J158,outdoor,medium,crumpled tissue
-20261130185715,accepted,paper,J158,outdoor,medium,red and white striped paper straw (J231 is plastic straws)
-20261130185746,accepted,plastic,J227,outdoor,low,crushed white plastic lid
-20261130185750,accepted,paper,J156,outdoor,medium,folded printed white paper or card
-20261130185807,accepted,cardboard,J148,outdoor,medium,crushed white cardboard box
-20261130185810,accepted,trash,J137,outdoor,high,purple polka-dot sock (clothing)
-20261130185836,accepted,plastic,J79,outdoor,low,small grey-green plastic piece
-20261130185902,accepted,plastic,J79,outdoor,medium,yellow rigid plastic piece; red object at the edge
-20261130185934,accepted,paper,J245,outdoor,medium,broken paper plate
-20261130185940,accepted,trash,,outdoor,low,clear two-cavity blister insert with white scraps
-20261130190001,accepted,trash,,outdoor,low,crushed light-blue tube or lighter with white bits: hard to tell
-20261130190004,accepted,trash,J195,outdoor,medium,rusty Panasonic AA battery (batteries spoil metal recycling -> trash?)
-20261130190013,accepted,trash,,outdoor,low,"long printed strip ""Let's Play Games"": plastic film or paper?"
-20261130190021,accepted,paper,J158,outdoor,medium,tissue or paper towel in clover
-20261130190029,accepted,trash,J257,outdoor,medium,white foam packing sheet by a red barrier
-20261130190048,accepted,metal,J178,outdoor,high,can lid with its ring pull
-20261130190051,accepted,paper,J245,outdoor,low,round white plate with ribbed rim: paper (or fibre) plate?
-20261130190123,accepted,plastic,J227,outdoor,high,crushed clear plastic cup
-20261130190154,accepted,plastic,J241,outdoor,medium,"broken black plastic pipe fitting, two pieces"
+id,status,label,jcode,setting,confidence,reason,caption
+20261126191449,accepted,trash,J4,outdoor,high,small clear plastic bag (cable-tie packet); film goes to trash; a cigarette butt at its top,"small clear plastic bag from a pack of nylon cable ties on a pavement, a cigarette butt at its top"
+20261126192149,accepted,trash,J79,outdoor,medium,clear plastic film fragment on grass,clear plastic film fragment on grass and clover
+20261126192155,accepted,trash,J237,outdoor,medium,looks like a wet wipe (textured non-woven); could be a tissue (paper J158),"white crumpled sheet on grass, likely a wet wipe (maybe a tissue)"
+20261126192644,accepted,paper,J158,outdoor,medium,tissue or paper towel,crumpled white tissue or paper towel on concrete by leaves
+20261126193025,accepted,paper,J158,outdoor,medium,crumpled tissue,crumpled white tissue on gravelly ground
+20261126193031,accepted,paper,J158,outdoor,medium,degraded tissue,degraded grey tissue among grass and dry leaves
+20261126193053,accepted,cardboard,J245,outdoor,medium,Big Mac paperboard clamshell box (food container): cardboard or trash if food-soiled,torn Big Mac paperboard box on wood chips
+20261126193109,accepted,paper,J158,outdoor,low,tissue or wet wipe (J237 if wipe),crumpled white tissue or wet wipe on asphalt
+20261126193133,accepted,paper,J158,outdoor,low,black paper straw and its printed paper sleeve; check material,black printed paper straw and its paper sleeve among weeds
+20261126193320,accepted,metal,J177,outdoor,medium,crumpled aluminium foil; a rusty ring nearby,"crumpled aluminium foil among leaves, a rusty ring nearby"
+20261126193425,accepted,plastic,J79,outdoor,medium,rigid clear plastic packaging piece with hang hole,"piece of rigid clear plastic packaging with a hang hole, on soil"
+20261126193637,accepted,trash,J30,outdoor,high,Extra gum wrapper (gum wrappers -> trash J30 as in batch 2); a shoe in the corner,"Extra chewing gum wrapper on grass, a shoe in the corner"
+20261126193813,accepted,paper,J156,outdoor,high,white paper or card piece,small piece of white paper or card among weeds
+20261126195219,accepted,trash,J252,outdoor,medium,clear single-use plastic glove; thin film -> trash; single-use gloves (film or rubber) -> trash,clear single-use plastic glove on concrete
+20261126195238,accepted,trash,J252,outdoor,medium,clear single-use plastic glove; thin film -> trash; single-use gloves (film or rubber) -> trash,clear single-use plastic glove on concrete
+20261126195318,accepted,trash,J252,outdoor,low,sandy light-blue glove or film; J79 if film; single-use gloves (film or rubber) -> trash,sandy light-blue glove or plastic film on sand
+20261126200242,accepted,paper,J158,outdoor,medium,"crumpled tissue, small in frame",small crumpled white tissue on bare ground
+20261126200258,accepted,paper,J158,outdoor,medium,crumpled tissue,crumpled white tissue on bare ground
+20261126200504,accepted,paper,J156,outdoor,high,folded piece of paper with handwriting,folded piece of white paper with handwriting on a sandy boardwalk
+20261126200951,accepted,trash,J79,outdoor,medium,wad of clear plastic film stuck between boards,wad of clear plastic film stuck between boardwalk planks
+20261129133246,accepted,trash,J3,outdoor,medium,torn printed plastic shopping bag; film -> trash,torn printed plastic shopping bag on grass and soil
+20261129133253,accepted,trash,J30,outdoor,high,Extra gum wrapper,Extra chewing gum wrapper among leaves and soil
+20261129133308,accepted,trash,J244,outdoor,high,paper coffee cup with its plastic lid (paper cups -> trash),black paper coffee cup with its plastic lid on grass
+20261129133326,accepted,trash,J244,outdoor,high,paper coffee cup with its plastic lid (paper cups -> trash),black paper coffee cup with its plastic lid on grass
+20261129133333,accepted,trash,J30,outdoor,high,Extra gum wrapper,Extra chewing gum wrapper on grass
+20261129133343,accepted,trash,J79,outdoor,medium,"clear plastic film piece, hard to see in the grass","clear plastic film piece in grass, hard to see"
+20261129133516,accepted,trash,J30,outdoor,high,crisp packet,torn crisp packet on grass and clover
+20261129133523,accepted,trash,J30,outdoor,high,crisp packet,torn crisp packet on grass and clover
+202611291337130,accepted,plastic,J79,outdoor,low,small blue triangular piece: plastic or paper?,"small blue triangular piece, plastic or paper, on grass"
+20261129133855,accepted,trash,J30,outdoor,medium,red and white sweet wrapper or sachet strip,red and white sweet wrapper or sachet strip on wet soil
+20261129134012,accepted,cardboard,J158,outdoor,medium,"small yellow paperboard packet (Japanese product), torn open",torn yellow paperboard packet of a Japanese product among pine needles
+20261129134015,accepted,trash,J82,outdoor,low,flat white piece: foam (J82) or hard plastic (plastic J79)?,flat white piece of foam or hard plastic among pine needles
+20261129134022,accepted,trash,J237,outdoor,medium,wet wipe (textured non-woven); could be a tissue,"white non-woven sheet among pine needles, likely a wet wipe"
+20261129134036,accepted,paper,J156,outdoor,high,printed paper piece,printed paper piece on grass
+20261129134245,accepted,glass,J200,outdoor,high,Jameson miniature glass bottle,"Jameson miniature whiskey bottle, green glass, among dry grass"
+20261129134302,accepted,metal,J178,outdoor,medium,red metal screw cap seen from inside (white liner),"red metal screw cap seen from inside, among leaves"
+20261129134309,accepted,metal,J178,outdoor,high,red metal screw cap,red metal screw cap among leaves and twigs
+20261129134319,accepted,metal,J175,outdoor,high,two drink cans (same material),two drink cans among dry grass
+20261129134329,accepted,trash,J30,outdoor,high,green crisp packet,torn green crisp packet among dry grass
+20261129134332,accepted,trash,J30,outdoor,medium,snack wrapper (printed film and foil),"snack bar wrapper, printed film and foil, among dry grass"
+20261129134447,accepted,trash,J79,outdoor,medium,crumpled light-blue plastic film (bag or glove piece),crumpled light-blue plastic film among grass
+20261129134844,accepted,trash,J79,outdoor,low,weathered translucent crinkled plastic piece: film (trash) or thin rigid plastic?,weathered translucent crinkled plastic piece among leaves
+20261129135013,accepted,plastic,J79,outdoor,medium,"broken clear rigid plastic, maybe a cup lid (J227)","broken clear rigid plastic, maybe a cup lid, among leaves"
+20261129135037,accepted,plastic,,outdoor,low,black woven plastic mesh (weed mat or shade cloth): no clear J-code,piece of black woven plastic mesh (weed mat or shade cloth) among leaves
+20261129135049,accepted,plastic,,outdoor,low,black woven plastic mesh (weed mat or shade cloth): no clear J-code,piece of black woven plastic mesh (weed mat or shade cloth) among leaves
+20261129135101,accepted,paper,J158,outdoor,low,grey degraded tissue or paper; small teal plastic bit nearby,"grey degraded tissue or paper on soil, a small teal plastic bit nearby"
+20261129135116,accepted,plastic,J242,outdoor,medium,pink frayed plastic string (could be textile),pink frayed plastic string on soil
+20261129135248,accepted,plastic,J227,outdoor,medium,black plastic takeaway cup lid,black plastic takeaway cup lid among leaves
+20261129135300,accepted,metal,J174,outdoor,high,Rexona aerosol deodorant can,Rexona aerosol deodorant can among leaves and twigs
+20261129135306,accepted,metal,J174,outdoor,high,Rexona aerosol deodorant can (same can as the previous photo),Rexona aerosol deodorant can among leaves and twigs
+20261129135327,accepted,plastic,J241,outdoor,medium,broken grey plastic disc (sprinkler or fitting part),"broken grey plastic disc, a sprinkler or fitting part, on gravel"
+20261129135411,accepted,plastic,,outdoor,low,clear plastic tube and its printed plastic wrapper; half hidden,"clear plastic tube and its printed plastic wrapper, half hidden in leaves"
+20261129135428,accepted,plastic,J23,outdoor,medium,white plastic cap (J21 if from a drink),white plastic cap among pine needles
+20261129135519,accepted,plastic,J79,outdoor,medium,piece of corrugated plastic sheet (coreflute),piece of white corrugated plastic sheet on soil
+20261129135538,accepted,trash,J79,outdoor,low,"grey film piece with a white patch: film, or a plaster (J211)?","grey film piece with a white patch among leaves, maybe a plaster backing"
+20261129135739,accepted,plastic,J241,outdoor,low,"black tube piece: plastic, or rubber (trash J134)?","piece of black tube, plastic or rubber, on wood chips"
+20261129135745,accepted,plastic,J241,outdoor,low,black tube piece (same as previous): plastic or rubber?,"piece of black tube, plastic or rubber, on wood chips"
+20261129135825,accepted,glass,J208,outdoor,high,brown glass shard (bottle),brown glass shard from a bottle on soil
+20261129135829,accepted,glass,J208,outdoor,medium,"brown glass shard (bottle), photo partly out of focus","brown glass shard from a bottle on soil, partly out of focus"
+20261129140014,accepted,trash,J79,outdoor,medium,clear plastic film or small bag (J4),clear plastic film or small bag among dry grass
+20261129140015,accepted,trash,J79,outdoor,medium,"clear plastic film or small bag (J4), likely the same item as the previous photo",clear plastic film or small bag among dry grass
+20261129140030,accepted,trash,J30,outdoor,high,Carman's snack bar wrapper,Carman's snack bar wrapper among dry grass
+20261129140201,accepted,trash,J30,outdoor,medium,"small purple sweet wrapper, small in frame",small purple sweet wrapper on grass
+20261129140652,accepted,plastic,J242,outdoor,medium,blue frayed plastic string or cord,blue frayed plastic string on wood chips
+20261129141023,accepted,trash,J211,outdoor,medium,adhesive plaster (plastic medical item),adhesive plaster on asphalt
+20261129141111,accepted,paper,J158,outdoor,high,folded Coles receipt,folded Coles receipt on grass
+20261129141310,accepted,trash,,outdoor,low,empty sealed sachet and a clear film scrap; no clear J-code,empty sealed sachet and a clear film scrap on soil
+20261129141457,accepted,trash,J30,outdoor,low,small crumpled white or foil wrapper; metal J177 if plain foil,small crumpled white or foil wrapper on asphalt
+20261129141516,accepted,trash,,outdoor,medium,YoPRO yoghurt pouch with spout cap (multilayer film): no clear J-code,YoPRO yoghurt pouch with its spout cap on gravel
+20261129141602,accepted,trash,J4,outdoor,medium,clear small plastic bag with printed strip,small clear plastic bag with a printed strip by a kerb
+20261129141605,accepted,trash,J30,outdoor,high,Vicks lozenge wrapper,Vicks lozenge wrapper among leaves and grass
+20261129141609,accepted,paper,J156,outdoor,high,white paper sheet piece,white paper sheet piece among weeds
+20261129141617,accepted,paper,J156,outdoor,medium,flat white paper or napkin piece,flat white paper or napkin among weeds
+20261129141620,accepted,paper,J158,outdoor,medium,crumpled tissue,crumpled white tissue by a kerb
+20261129141629,accepted,trash,J30,outdoor,low,red and white wrapper strip with barcode (straw or sweet wrapper?),red and white wrapper strip with a barcode on asphalt
+20261129141649,accepted,paper,J156,outdoor,low,"crumpled paper with blue print, or tissue","crumpled paper with blue print, or a tissue, on concrete"
+20261129141650,accepted,paper,J158,outdoor,medium,crumpled tissue,crumpled white tissue on concrete
+20261129141658,accepted,paper,J158,outdoor,medium,printed card label from a pet store toy (rubber ball),printed card label from a pet store toy ball on concrete
+20261129141702,accepted,trash,J79,outdoor,low,printed pet store label with hang hole: plastic film or paper?,printed pet store label with a hang hole on asphalt
+20261129141710,accepted,trash,J152,outdoor,high,crushed Manchester cigarette packet (cigarette packets -> trash),crushed Manchester cigarette packet on asphalt
+20261129141717,accepted,trash,J152,outdoor,high,crushed Manchester cigarette packet (same as previous photo),crushed Manchester cigarette packet on asphalt
+20261129141726,accepted,plastic,J100,outdoor,medium,Cellufresh single-dose eye drop vial,Cellufresh single-dose eye drop vial on yellow-painted asphalt
+20261129141730,accepted,plastic,J100,outdoor,medium,Cellufresh single-dose eye drop vial (same as previous),Cellufresh single-dose eye drop vial on yellow-painted asphalt
+20261129141736,accepted,plastic,J93,outdoor,medium,"thin white plastic strip, likely a cable tie","thin white plastic strip, likely a cable tie, by a kerb"
+20261129141746,accepted,plastic,J23,outdoor,medium,white plastic cap seen from inside,white plastic cap seen from inside among leaves
+20261129141750,accepted,trash,J27,outdoor,medium,"cigarette butt, photo out of focus","cigarette butt among leaves, out of focus"
+20261129141751,accepted,trash,J27,outdoor,high,cigarette butt with filter,cigarette butt among leaves
+20261129143444,accepted,trash,J30,outdoor,high,yellow sweet or gum wrapper (10 pieces),yellow sweet or gum wrapper on a concrete gutter
+20261129143446,accepted,trash,J27,outdoor,high,cigarette butt in a gutter; corner of a wrapper at the edge,cigarette butt in a concrete gutter
+20261129143449,accepted,trash,J30,outdoor,high,yellow sweet or gum wrapper (same as before),yellow sweet or gum wrapper on a concrete gutter
+20261129143505,accepted,plastic,J242,outdoor,low,knotted fluorescent plastic tape or ribbon: string (J242) or film (trash J79)?,knotted fluorescent yellow plastic tape on asphalt
+20261129143619,accepted,trash,J87,outdoor,low,clear tape stuck to a drain grate with a scrap on it,clear tape with a scrap stuck to a drain grate
+20261129191157,accepted,paper,J158,outdoor,high,printed flyer card,printed protest flyer card on asphalt
+20261130183821,accepted,trash,J4,outdoor,low,knotted small plastic bag with something inside; partly hidden,"knotted small plastic bag with something inside, by a wall among weeds"
+20261130183834,accepted,paper,J158,outdoor,medium,crumpled tissue and a small torn piece,crumpled white tissue and a small torn piece on asphalt
+20261130183908,accepted,trash,J25,outdoor,high,cigarette packet cellophane with red tear strip,cigarette packet cellophane with a red tear strip on asphalt
+20261130183910,accepted,trash,J27,outdoor,high,cigarette butt,cigarette butt on asphalt
+20261130184114,accepted,trash,,outdoor,medium,silica gel desiccant sachet: no clear J-code,silica gel desiccant sachet on paint-splashed asphalt
+202611301841221,accepted,plastic,J227,outdoor,medium,broken clear hard plastic cup or lid,broken clear hard plastic cup or lid by a blue-painted kerb
+20261130184129,accepted,plastic,J241,outdoor,high,red plastic bread bag clip,red plastic bread bag clip on asphalt
+20261130184136,accepted,cardboard,J156,outdoor,low,white card cut-out piece with bits of brown cardboard,white card cut-out with bits of brown cardboard on asphalt
+20261130184147,accepted,glass,J208,outdoor,high,several clear glass shards (same material),several clear glass shards on paint-splashed concrete
+20261130184156,accepted,plastic,J79,outdoor,medium,clear rigid plastic piece (could be glass),clear rigid plastic piece on gravelly ground
+20261130184207,accepted,paper,J158,outdoor,high,printed shop price sign (House of Wellness),printed shop price sign (House of Wellness) among weeds
+202611301842281,accepted,plastic,J227,outdoor,medium,flattened clear plastic cup lid,flattened clear plastic cup lid on asphalt
+202611301842311,accepted,plastic,J79,outdoor,low,black plastic fragment or tube,black plastic fragment on asphalt among leaves
+20261130184234,accepted,trash,,outdoor,medium,green and white powder stick sachet (film): no clear J-code,green and white powder stick sachet on asphalt
+20261130184251,accepted,plastic,J227,outdoor,medium,flattened translucent plastic cup lid,flattened translucent plastic cup lid on asphalt
+20261130184304,accepted,plastic,J227,outdoor,medium,crushed clear plastic cup or lid,crushed clear plastic cup or lid on asphalt
+20261130184319,accepted,plastic,J227,outdoor,medium,flattened Chatime plastic cup with its sealing film,flattened Chatime plastic cup with its sealing film on asphalt
+20261130184323,accepted,plastic,J227,outdoor,medium,flattened white plastic cup lid,flattened white plastic cup lid on asphalt
+20261130184326,accepted,trash,J30,outdoor,low,small crushed black and silver packet: wrapper or cigarette packet?,small crushed black and silver packet on asphalt
+20261130184336,accepted,paper,J156,outdoor,medium,torn white paper or napkin,torn white paper or napkin on asphalt
+20261130184346,accepted,trash,,outdoor,medium,foil party balloon (J125 is rubber balloons): no clear J-code,crumpled foil party balloon in a gutter
+20261130184354,accepted,paper,J147,outdoor,medium,white printed paper bag in bushes (could be plastic),white printed paper bag caught in bushes
+20261130184404,accepted,plastic,J227,outdoor,high,clear dome plastic cup lid,clear dome plastic cup lid among leaves
+202611301844131,accepted,plastic,J227,outdoor,medium,broken clear plastic cup lid,broken clear plastic cup lid on asphalt
+20261130184417,accepted,paper,J245,outdoor,low,crumpled food wrapper with yellow stripes: waxed or lined (trash)?,crumpled paper food wrapper with yellow stripes on asphalt
+20261130184427,accepted,paper,J245,outdoor,low,"degraded round white plate or lid: paper, or foam (trash J224)?",degraded round white plate or lid on concrete
+20261130184439,accepted,trash,J237,outdoor,low,"flattened grey fibrous piece, likely a wet wipe","flattened grey fibrous sheet, likely a wet wipe, on asphalt"
+20261130184444,accepted,metal,J175,outdoor,high,crushed Coca-Cola Zero can,crushed Coca-Cola Zero can on asphalt
+20261130184450,multiple,,,,high,sour sweets packet (trash) with a printed flyer (paper) and other scraps,sour sweets packet with a political flyer and other scraps by a kerb
+20261130184456,accepted,plastic,J225,outdoor,medium,clear rectangular plastic food container lid; a pink wrapper at the corner,"clear rectangular plastic food container lid among weeds, a pink wrapper at the corner"
+20261130184459,accepted,paper,J156,outdoor,medium,flattened weathered paper,flattened weathered paper on asphalt
+20261130184508,accepted,trash,,outdoor,medium,Kleenex pocket tissue pack wrapper (plastic film): no clear J-code,Kleenex pocket tissue pack wrapper on concrete
+20261130184519,accepted,paper,J158,outdoor,high,LYLAC clothing hang tag (card),LYLAC clothing hang tag among leaves
+20261130184529,accepted,plastic,J32,outdoor,medium,pink plastic toy watch,pink plastic toy watch on asphalt
+20261130184541,accepted,paper,J158,outdoor,low,large crumpled paper towel or tissue,large crumpled paper towel or tissue among leaves
+20261130184548,accepted,cardboard,J148,outdoor,high,flattened corrugated cardboard piece,flattened piece of corrugated cardboard against a fence
+20261130184552,accepted,paper,J158,outdoor,high,Ryobi product card,Ryobi tool bag product card on concrete
+20261130184559,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?",round weathered white plate or lid on concrete
+20261130184602,accepted,paper,J158,outdoor,medium,crumpled tissue or paper towel; cardboard strip at the edge,"crumpled tissue or paper towel by a wall, a cardboard strip at the edge"
+20261130184605,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?",round weathered white plate or lid on concrete among weeds
+20261130184608,accepted,trash,J79,outdoor,low,"clear plastic film wrapped round something dark, in plants","clear plastic film wrapped round something dark, in plants"
+20261130184611,accepted,paper,J156,outdoor,low,white degraded paper or card piece under plants,degraded white paper or card under plants
+20261130184615,accepted,plastic,J241,outdoor,low,"white rounded plastic piece, partly hidden by plants",white rounded plastic piece partly hidden by plants
+20261130184619,accepted,paper,J245,outdoor,low,"round white plate or lid, weathered: paper plate, or plastic (J229)?",round weathered white plate or lid by a kerb
+20261130184624,accepted,cardboard,J156,outdoor,low,sodden degraded paper or cardboard,sodden degraded paper or cardboard by plants
+20261130184629,multiple,,,,high,jerky wrapper (trash) and a clear plastic straw (plastic),jerky wrapper and a clear plastic straw by a kerb
+20261130184632,accepted,cardboard,J158,outdoor,low,blue tube: cardboard tube or rolled plastic?,"blue tube, cardboard or rolled plastic, in a gutter"
+20261130184636,accepted,paper,J158,outdoor,low,tissue with a brown paper scrap,crumpled tissue with a brown paper scrap among leaves
+20261130184639,accepted,paper,J156,outdoor,medium,crumpled stained paper (napkin or bag),crumpled stained paper on asphalt
+20261130184646,accepted,trash,J3,outdoor,medium,thin white plastic shopping bag; a small label or sachet beside it,"thin white plastic shopping bag in a gutter, a small label beside it"
+20261130184652,accepted,plastic,J8,outdoor,medium,crushed clear plastic water bottle without cap (looks > 0.5 l),crushed clear plastic water bottle without its cap on sandy ground
+20261130184654,accepted,plastic,J227,outdoor,high,clear dome plastic cup lid,clear dome plastic cup lid on asphalt
+20261130184705,accepted,plastic,J79,outdoor,medium,white thin rigid plastic triangle piece,thin white rigid plastic triangle on asphalt
+20261130184707,accepted,trash,J100,outdoor,medium,empty pill blister pack (plastic and foil -> trash),empty pill blister pack among rubble
+20261130184710,accepted,trash,J100,outdoor,medium,empty pill blister pack (same as previous),empty pill blister pack among rubble
+20261130184719,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (Full Cream); milk counted as a drink,crushed plastic milk bottle (Full Cream) on sand
+20261130184722,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous),crushed plastic milk bottle (Full Cream) on sand
+20261130184737,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous),crushed plastic milk bottle (Full Cream) on sand
+20261130184745,accepted,plastic,J8,outdoor,medium,crushed HDPE milk bottle (same as previous),crushed plastic milk bottle (Full Cream) on sand
+20261130184751,accepted,cardboard,J148,outdoor,high,"smoke alarm cardboard box, flattened",flattened smoke alarm cardboard box among rubble
+20261130184753,accepted,plastic,J241,outdoor,low,"round white lid, looks glossy plastic: lid or plate?",round white plastic lid on asphalt
+20261130184800,accepted,cardboard,J148,outdoor,low,weathered folded cardboard piece,weathered folded cardboard piece on asphalt
+20261130184803,accepted,trash,J4,outdoor,low,"crumpled green plastic bag, maybe a dog waste bag (J101)","crumpled green plastic bag among leaves, maybe a dog waste bag"
+20261130184806,accepted,trash,J30,outdoor,high,pink sweet wrapper,pink sweet wrapper among leaves
+20261130184812,accepted,trash,J79,outdoor,medium,torn blue plastic film with dirt,torn blue plastic film with dirt on concrete
+20261130184815,accepted,metal,J177,outdoor,high,flattened aluminium foil with a yellow paint mark,flattened aluminium foil with a yellow paint mark on concrete
+20261130184823,multiple,,,,high,"paper food wrapper, a blue packet and white paper or plastic among leaves","paper food wrapper, a blue packet and white scraps among leaves"
+20261130184836,accepted,paper,J156,outdoor,medium,crumpled weathered white paper,crumpled weathered white paper on asphalt
+20261130184844,accepted,paper,J156,outdoor,low,brown stained paper (bag or napkin) under leaves,brown stained paper under leaves
+20261130184854,multiple,,,,medium,"crumpled brown paper, a tissue and a plastic wrapper","crumpled brown paper, a tissue and a plastic wrapper among leaves"
+20261130184858,accepted,metal,J177,outdoor,low,crumpled foil under leaves (could be white paper),crumpled foil or white paper under leaves
+20261130184913,accepted,paper,J245,outdoor,low,torn printed paper food wrapper: waxed or lined (trash)?,torn printed paper food wrapper on paving
+20261130184924,accepted,trash,J82,outdoor,medium,dirty white foam piece (or card),dirty white foam piece by plants
+20261130184930,accepted,trash,J245,outdoor,medium,crushed yellow and red paper food cup (noodle or soup cup): lined paper -> trash,crushed yellow and red paper food cup among weeds
+20261130184938,accepted,trash,J245,outdoor,medium,crushed paper food cup (same as previous),crushed yellow and red paper food cup among weeds
+20261130184942,accepted,trash,J82,outdoor,high,white polystyrene foam slab,white polystyrene foam slab among weeds
+20261130185004,accepted,glass,,outdoor,medium,"many tiny broken glass pieces (under 2.5 cm, so not J208)",many tiny broken glass pieces on asphalt
+20261130185010,accepted,metal,J178,outdoor,high,can ring pull with its seal disc,can ring pull with its seal disc on asphalt
+20261130185023,accepted,metal,J177,outdoor,high,flattened aluminium foil,flattened aluminium foil on asphalt
+20261130185035,multiple,,,,high,"newspaper or paper, a blue plastic wrapper and a small wrapper","newspaper, a blue plastic wrapper and a small wrapper among weeds"
+20261130185038,accepted,paper,J156,outdoor,low,grey degraded paper sheet (or non-woven wipe),grey degraded paper sheet or wipe among weeds
+20261130185045,multiple,,,,high,"tissue, foil wrapper, clear film and a small wrapper","tissue, foil wrapper, clear film and a small wrapper in a gutter"
+20261130185051,accepted,paper,J158,outdoor,low,long white strip of paper towel; a film scrap at the right edge,long white strip of paper towel among leaves
+20261130185054,accepted,paper,J158,outdoor,low,long white strip of paper towel (same as previous),long white strip of paper towel among leaves
+20261130185112,accepted,trash,J30,outdoor,high,Quelch ice block wrapper,Quelch ice block wrapper among leaves
+20261130185119,accepted,trash,J3,outdoor,low,long printed pink and white plastic film (bag or tape),long printed pink and white plastic film among leaves by a wall
+20261130185126,accepted,plastic,J227,outdoor,medium,flattened translucent plastic cup lid,flattened translucent plastic cup lid on grass
+20261130185139,accepted,plastic,J225,outdoor,high,rectangular plastic takeaway container,rectangular plastic takeaway container on grass
+20261130185156,accepted,paper,J158,outdoor,medium,dirty crumpled napkin or tissue,dirty crumpled napkin or tissue on asphalt
+20261130185204,accepted,cardboard,J148,outdoor,low,sodden cardboard strips with plastic tape,sodden cardboard strips with plastic tape on asphalt
+20261130185208,accepted,paper,J158,outdoor,medium,crumpled napkin or tissue,crumpled napkin or tissue among leaves
+20261130185217,accepted,trash,J4,outdoor,medium,clear plastic bag with a suffocation warning,clear plastic bag with a suffocation warning on asphalt
+20261130185229,accepted,plastic,J227,outdoor,high,black plastic coffee cup lid,black plastic coffee cup lid among leaves
+20261130185238,accepted,trash,J4,outdoor,high,clear zip-lock bag,clear zip-lock bag among leaves
+20261130185241,accepted,plastic,J225,outdoor,medium,clear rectangular plastic food container lid,clear rectangular plastic food container lid on concrete
+20261130185325,accepted,paper,J156,outdoor,low,"white paper strips (or masking tape, J87)",white paper strips or tape on asphalt by weeds
+20261130185333,accepted,cardboard,J245,outdoor,medium,vegan burger paperboard box; a paper wrapper under it,"vegan burger paperboard box with a paper wrapper under it, among leaves"
+20261130185339,accepted,cardboard,J245,outdoor,medium,crushed burger paperboard box (same brand),crushed burger paperboard box on asphalt
+20261130185351,multiple,,,,high,"film, foil and packets along a fence","plastic film, foil and packets along a fence"
+20261130185356,accepted,cardboard,J148,outdoor,medium,flat piece of brown cardboard,flat piece of brown cardboard on asphalt
+202611301854031,accepted,trash,,outdoor,low,snack wrapper and clear film in the grass (both trash),snack wrapper and clear film in grass
+202611301854101,accepted,paper,J147,outdoor,low,torn orange and white paper food bag or carton,torn orange and white paper food bag in a gutter
+20261130185419,accepted,plastic,J79,outdoor,medium,broken pink plastic piece,broken pink plastic piece on asphalt
+20261130185504,accepted,plastic,J21,outdoor,medium,red plastic bottle cap,red plastic bottle cap on gravel
+20261130185513,accepted,trash,J252,outdoor,high,black single-use nitrile glove; single-use gloves (film or rubber) -> trash,black single-use nitrile glove on gravel
+20261130185517,accepted,paper,J158,outdoor,high,op shop price tag (card),op shop price tag on gravel
+20261130185525,accepted,trash,J165,outdoor,medium,wooden disposable fork (wood -> trash; J165 chip forks),wooden disposable fork on asphalt
+20261130185531,accepted,trash,J4,outdoor,medium,clear plastic bag with a label,clear plastic bag with a label on asphalt by weeds
+20261130185543,accepted,trash,,outdoor,low,small round seal or lid with a blue rim: foil (metal J177) or plastic?,small round seal or lid with a blue rim on gravel
+20261130185558,accepted,trash,J145,outdoor,medium,blue and white wavy cleaning cloth (non-woven),blue and white wavy cleaning cloth on weeds
+20261130185607,accepted,plastic,J227,outdoor,medium,broken clear plastic cup or lid,broken clear plastic cup or lid on concrete
+20261130185618,accepted,paper,,outdoor,medium,fast-food paper bags and a burger wrapper (several paper items),fast-food paper bags and a burger wrapper on concrete
+20261130185635,accepted,cardboard,J148,outdoor,high,flattened Oreo multipack cardboard box,flattened Oreo multipack cardboard box on plants
+20261130185640,accepted,trash,J257,outdoor,high,polystyrene foam produce box,polystyrene foam produce box among plants
+20261130185645,accepted,paper,J156,outdoor,low,"small white pieces in plants, hard to see: reject?",small white pieces hidden in plants
+20261130185652,accepted,glass,,outdoor,medium,many small broken glass pieces by the kerb,many small broken glass pieces by a kerb
+20261130185700,accepted,plastic,J236,outdoor,medium,plastic dental floss pick,plastic dental floss pick on asphalt
+20261130185707,accepted,paper,J158,outdoor,medium,crumpled tissue,crumpled white tissue on asphalt
+20261130185715,accepted,paper,J158,outdoor,medium,red and white striped paper straw (J231 is plastic straws),red and white striped paper straw among clover
+20261130185746,accepted,plastic,J227,outdoor,low,crushed white plastic lid,crushed white plastic lid on paving
+20261130185750,accepted,paper,J156,outdoor,medium,folded printed white paper or card,folded printed white paper or card on asphalt
+20261130185807,accepted,cardboard,J148,outdoor,medium,crushed white cardboard box,crushed white cardboard box on concrete
+20261130185810,accepted,trash,J137,outdoor,high,purple polka-dot sock (clothing),purple polka-dot sock on concrete
+20261130185836,accepted,plastic,J79,outdoor,low,small grey-green plastic piece,small grey-green plastic piece on asphalt
+20261130185902,accepted,plastic,J79,outdoor,medium,yellow rigid plastic piece; red object at the edge,"yellow rigid plastic piece on asphalt, a red object at the edge"
+20261130185934,accepted,paper,J245,outdoor,medium,broken paper plate,broken paper plate on grass
+20261130185940,accepted,trash,,outdoor,low,clear two-cavity blister insert with white scraps,clear two-cavity blister insert with white scraps on soil
+20261130190001,accepted,trash,,outdoor,low,crushed light-blue tube or lighter with white bits: hard to tell,crushed light-blue tube or lighter with white bits on concrete
+20261130190004,accepted,trash,J195,outdoor,medium,rusty Panasonic AA battery (batteries spoil metal recycling -> trash?),rusty Panasonic AA battery on concrete
+20261130190013,accepted,trash,,outdoor,low,"long printed strip ""Let's Play Games"": plastic film or paper?","long printed strip ""Let's Play Games"" on gravel"
+20261130190021,accepted,paper,J158,outdoor,medium,tissue or paper towel in clover,tissue or paper towel among clover
+20261130190029,accepted,trash,J257,outdoor,medium,white foam packing sheet by a red barrier,white foam packing sheet by a red barrier
+20261130190048,accepted,metal,J178,outdoor,high,can lid with its ring pull,can lid with its ring pull on gravel
+20261130190051,accepted,paper,J245,outdoor,low,round white plate with ribbed rim: paper (or fibre) plate?,round white plate with a ribbed rim on gravel
+20261130190123,accepted,plastic,J227,outdoor,high,crushed clear plastic cup,crushed clear plastic cup among rubble
+20261130190154,accepted,plastic,J241,outdoor,medium,"broken black plastic pipe fitting, two pieces",broken black plastic pipe fitting in two pieces on asphalt
