@@ -87,6 +87,7 @@ python review_commons.py --export
 # our own photos (#15): the originals stay in a local folder, out of the repository
 python prepare_own_photos.py ~/path/to/photos --country Australia
 python review_commons.py --own            # same page and keys
+python review_commons.py --own --captions # captions for the photos already reviewed (#46)
 python review_commons.py --own --export   # -> data/own_photos/
 ```
 
@@ -104,6 +105,12 @@ reason). When it exists, the review page only shows the photos it suggests accep
 Only what a person confirms goes into `labels.csv`. On a 100-photo pilot, Claude and the reviewer agreed on 76 photos
 whether to keep each one, and on every class where both accepted it; most of the disagreements came from the two rules
 now in the page (several items of one material are accepted; several materials are kept for detection).
+
+Each photo also gets a **caption** (#46): one line saying what it shows, e.g. "crushed Coca-Cola Zero can on asphalt"
+or "white crumpled sheet, likely a wet wipe". It is a free-text field on the review page (`c` to edit), pre-filled with
+Claude's caption from `suggestions.csv`, saved in `labels.csv` with the decision and exported to `sources.csv`. Captions
+help with phase 2 (J-codes), with looking at the model's errors, and with saying in the model card what a set contains.
+`--captions` shows the photos already reviewed, starting at the first with no caption.
 
 `benchmark.py` scores the exported set as two benchmarks, `commons large studio` and `commons large outdoor`.
 Its 3 photos with no class (food waste) have a J-code only and are left out until phase 2.
