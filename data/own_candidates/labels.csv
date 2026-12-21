@@ -18,8 +18,8 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 202611251853220,accepted,metal,J175,outdoor,2026-12-07T09:44:39Z,,green drink can on a kerb
 20261125185325,accepted,cardboard,J148,outdoor,2026-12-07T09:44:40Z,,open Fantastic Delites cracker box on asphalt
 20261125190119,accepted,plastic,J21,outdoor,2026-12-07T09:44:41Z,,black plastic coffee cup lid on asphalt
-20261125190147,accepted,paper,J158,outdoor,2026-12-07T09:44:41Z,,dirty tissue on paving among grass
-20261125190151,accepted,paper,J158,outdoor,2026-12-07T09:44:42Z,,crumpled tissue or paper towel on paving among grass
+20261125190147,accepted,trash,J158,outdoor,2026-12-07T09:44:41Z,,dirty tissue on paving among grass
+20261125190151,accepted,trash,J158,outdoor,2026-12-07T09:44:42Z,,crumpled tissue or paper towel on paving among grass
 20261125190203,accepted,plastic,J21,outdoor,2026-12-07T09:44:42Z,,white plastic cup lid on concrete
 20261125191852,accepted,trash,J30,outdoor,2026-12-07T09:44:42Z,,torn white plastic wrapper on sand among debris
 20261125191901,accepted,trash,J30,outdoor,2026-12-07T09:44:43Z,,silver foil-lined wrapper by a kerb among weeds
@@ -44,10 +44,10 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261126192109,accepted,trash,J30,outdoor,2026-12-07T09:44:45Z,,yellow sweet wrapper among leaves and wood chips
 20261126192149,accepted,plastic,J79,outdoor,2026-12-07T09:44:45Z,,clear plastic film fragment on grass and clover
 20261126192151,accepted,trash,J79,outdoor,2026-12-07T09:44:45Z,,clear plastic film strip on clover
-20261126192155,accepted,paper,J158,outdoor,2026-12-07T09:44:45Z,,"white crumpled sheet on grass, likely a wet wipe (maybe a tissue)"
+20261126192155,accepted,trash,J158,outdoor,2026-12-07T09:44:45Z,,"white crumpled sheet on grass, likely a wet wipe (maybe a tissue)"
 20261126192200,accepted,paper,J156,outdoor,2026-12-07T09:44:45Z,,crumpled blue printed card on grass
 20261126192618,accepted,plastic,J241,outdoor,2026-12-07T09:44:45Z,,"blue plastic container with a strip of tape, on grass"
-20261126192644,accepted,paper,J158,outdoor,2026-12-07T09:44:45Z,,crumpled white tissue or paper towel on concrete by leaves
+20261126192644,accepted,trash,J158,outdoor,2026-12-07T09:44:45Z,,crumpled white tissue or paper towel on concrete by leaves
 20261126192736,accepted,paper,J156,outdoor,2026-12-07T09:44:45Z,,flaking light-blue painted paper or card on asphalt
 20261126192746,accepted,paper,J158,outdoor,2026-12-07T09:44:56Z,,white flat insole-shaped piece on soil among weeds
 20261126192750,accepted,trash,J79,outdoor,2026-12-07T09:44:57Z,,torn light-blue plastic film on soil
@@ -56,11 +56,11 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261126192927,accepted,paper,J156,outdoor,2026-12-07T09:44:57Z,,crumpled white paper among grass
 20261126192942,accepted,trash,J79,outdoor,2026-12-07T09:44:57Z,,clear plastic film or bag among grass
 20261126193000,accepted,trash,J30,outdoor,2026-12-07T09:44:57Z,,blue Mentos wrapper among dry grass
-20261126193025,accepted,paper,J158,outdoor,2026-12-07T09:44:57Z,,crumpled white tissue on gravelly ground
-20261126193031,accepted,paper,J158,outdoor,2026-12-07T09:44:57Z,,degraded grey tissue among grass and dry leaves
+20261126193025,accepted,trash,J158,outdoor,2026-12-07T09:44:57Z,,crumpled white tissue on gravelly ground
+20261126193031,accepted,trash,J158,outdoor,2026-12-07T09:44:57Z,,degraded grey tissue among grass and dry leaves
 20261126193040,accepted,trash,J237,outdoor,2026-12-07T09:44:57Z,,"white crumpled sheet on asphalt, likely a wet wipe"
 20261126193053,accepted,cardboard,J245,outdoor,2026-12-07T09:44:57Z,,torn Big Mac paperboard box on wood chips
-20261126193109,accepted,paper,J158,outdoor,2026-12-07T09:44:57Z,,crumpled white tissue or wet wipe on asphalt
+20261126193109,accepted,trash,J158,outdoor,2026-12-07T09:44:57Z,,crumpled white tissue or wet wipe on asphalt
 20261126193133,accepted,paper,J158,outdoor,2026-12-07T09:44:57Z,,black printed paper straw and its paper sleeve among weeds
 20261126193210,accepted,plastic,J241,outdoor,2026-12-07T09:44:58Z,,event wristband
 20261126193219,accepted,paper,J156,outdoor,2026-12-07T09:44:58Z,,papr user's manual
@@ -119,8 +119,8 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261126195721,accepted,trash,J27,outdoor,2026-12-07T09:45:02Z,,cigarette butt on grass by paving
 20261126195846,accepted,trash,J27,outdoor,2026-12-07T09:45:02Z,,cigarette butt on grass
 20261126200113,accepted,trash,J125,outdoor,2026-12-07T09:45:02Z,,deflated purple balloon on concrete
-20261126200242,accepted,paper,J158,outdoor,2026-12-07T09:45:02Z,,small crumpled white tissue on bare ground
-20261126200258,accepted,paper,J158,outdoor,2026-12-07T09:45:03Z,,crumpled white tissue on bare ground
+20261126200242,accepted,trash,J158,outdoor,2026-12-07T09:45:02Z,,small crumpled white tissue on bare ground
+20261126200258,accepted,trash,J158,outdoor,2026-12-07T09:45:03Z,,crumpled white tissue on bare ground
 20261126200328,accepted,metal,J175,outdoor,2026-12-07T09:45:03Z,,drink can far off on dry ground
 20261126200349,accepted,trash,J30,outdoor,2026-12-07T09:45:03Z,,small clear plastic bags and a small tube on asphalt
 20261126200353,accepted,trash,J30,outdoor,2026-12-07T09:45:03Z,,small clear plastic bags and a small tube on asphalt
@@ -190,10 +190,10 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261129141605,accepted,trash,J30,outdoor,2026-12-07T09:45:12Z,,Vicks lozenge wrapper among leaves and grass
 20261129141609,accepted,paper,J156,outdoor,2026-12-07T09:45:12Z,,white paper sheet piece among weeds
 20261129141617,accepted,paper,J156,outdoor,2026-12-07T09:45:12Z,,flat white paper or napkin among weeds
-20261129141620,accepted,paper,J158,outdoor,2026-12-07T09:45:12Z,,crumpled white tissue by a kerb
+20261129141620,accepted,trash,J158,outdoor,2026-12-07T09:45:12Z,,crumpled white tissue by a kerb
 20261129141629,accepted,trash,J30,outdoor,2026-12-07T09:45:12Z,,red and white wrapper strip with a barcode on asphalt
 20261129141649,accepted,paper,J156,outdoor,2026-12-07T09:45:12Z,,"crumpled paper with blue print, or a tissue, on concrete"
-20261129141650,accepted,paper,J158,outdoor,2026-12-07T09:45:13Z,,crumpled white tissue on concrete
+20261129141650,accepted,trash,J158,outdoor,2026-12-07T09:45:13Z,,crumpled white tissue on concrete
 20261129141658,accepted,paper,J158,outdoor,2026-12-07T09:45:13Z,,printed card label from a pet store toy ball on concrete
 20261129141702,accepted,trash,J79,outdoor,2026-12-07T09:45:13Z,,printed pet store label with a hang hole on asphalt
 20261129141710,accepted,trash,J152,outdoor,2026-12-07T09:45:13Z,,crushed Manchester cigarette packet on asphalt
@@ -211,7 +211,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261129143619,accepted,trash,J87,outdoor,2026-12-07T09:45:14Z,,clear tape with a scrap stuck to a drain grate
 20261129191157,accepted,paper,J158,outdoor,2026-12-07T09:45:14Z,,printed protest flyer card on asphalt
 20261130183821,accepted,trash,J4,outdoor,2026-12-07T09:45:14Z,,"knotted small plastic bag with something inside, by a wall among weeds"
-20261130183834,accepted,paper,J158,outdoor,2026-12-07T09:45:14Z,,crumpled white tissue and a small torn piece on asphalt
+20261130183834,accepted,trash,J158,outdoor,2026-12-07T09:45:14Z,,crumpled white tissue and a small torn piece on asphalt
 20261130183908,accepted,trash,J25,outdoor,2026-12-07T09:45:14Z,,cigarette packet cellophane with a red tear strip on asphalt
 20261130183910,accepted,trash,J27,outdoor,2026-12-07T09:45:14Z,,cigarette butt on asphalt
 20261130184114,accepted,trash,,outdoor,2026-12-07T09:45:14Z,,silica gel desiccant sachet on paint-splashed asphalt
@@ -243,11 +243,11 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130184508,accepted,trash,,outdoor,2026-12-07T09:45:16Z,,Kleenex pocket tissue pack wrapper on concrete
 20261130184519,accepted,paper,J158,outdoor,2026-12-07T09:45:17Z,,LYLAC clothing hang tag among leaves
 20261130184529,accepted,plastic,J32,outdoor,2026-12-07T09:45:17Z,,pink plastic toy watch on asphalt
-20261130184541,accepted,paper,J158,outdoor,2026-12-07T09:45:17Z,,large crumpled paper towel or tissue among leaves
+20261130184541,accepted,trash,J158,outdoor,2026-12-07T09:45:17Z,,large crumpled paper towel or tissue among leaves
 20261130184548,accepted,cardboard,J148,outdoor,2026-12-07T09:45:17Z,,flattened piece of corrugated cardboard against a fence
 20261130184552,accepted,paper,J158,outdoor,2026-12-07T09:45:17Z,,Ryobi tool bag product card on concrete
 20261130184559,accepted,paper,J245,outdoor,2026-12-07T09:45:17Z,,round weathered white plate or lid on concrete
-20261130184602,accepted,paper,J158,outdoor,2026-12-07T09:45:17Z,,"crumpled tissue or paper towel by a wall, a cardboard strip at the edge"
+20261130184602,accepted,trash,J158,outdoor,2026-12-07T09:45:17Z,,"crumpled tissue or paper towel by a wall, a cardboard strip at the edge"
 20261130184605,accepted,paper,J245,outdoor,2026-12-07T09:45:17Z,,round weathered white plate or lid on concrete among weeds
 20261130184608,accepted,trash,J79,outdoor,2026-12-07T09:45:17Z,,"clear plastic film wrapped round something dark, in plants"
 20261130184611,accepted,paper,J156,outdoor,2026-12-07T09:45:17Z,,degraded white paper or card under plants
@@ -255,7 +255,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130184619,accepted,paper,J245,outdoor,2026-12-07T09:45:17Z,,round weathered white plate or lid by a kerb
 20261130184624,accepted,cardboard,J156,outdoor,2026-12-07T09:45:18Z,,sodden degraded paper or cardboard by plants
 20261130184632,accepted,cardboard,J158,outdoor,2026-12-07T09:45:18Z,,"blue tube, cardboard or rolled plastic, in a gutter"
-20261130184636,accepted,paper,J158,outdoor,2026-12-07T09:45:18Z,,crumpled tissue with a brown paper scrap among leaves
+20261130184636,accepted,trash,J158,outdoor,2026-12-07T09:45:18Z,,crumpled tissue with a brown paper scrap among leaves
 20261130184639,accepted,paper,J156,outdoor,2026-12-07T09:45:18Z,,crumpled stained paper on asphalt
 20261130184646,accepted,trash,J3,outdoor,2026-12-07T09:45:18Z,,"thin white plastic shopping bag in a gutter, a small label beside it"
 20261130184652,accepted,plastic,J8,outdoor,2026-12-07T09:45:18Z,,crushed clear plastic water bottle without its cap on sandy ground
@@ -286,15 +286,15 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130185010,accepted,metal,J178,outdoor,2026-12-07T09:45:20Z,,can ring pull with its seal disc on asphalt
 20261130185023,accepted,metal,J177,outdoor,2026-12-07T09:45:20Z,,flattened aluminium foil on asphalt
 20261130185038,accepted,paper,J156,outdoor,2026-12-07T09:45:20Z,,grey degraded paper sheet or wipe among weeds
-20261130185051,accepted,paper,J158,outdoor,2026-12-07T09:45:20Z,,long white strip of paper towel among leaves
-20261130185054,accepted,paper,J158,outdoor,2026-12-07T09:45:20Z,,long white strip of paper towel among leaves
+20261130185051,accepted,trash,J158,outdoor,2026-12-07T09:45:20Z,,long white strip of paper towel among leaves
+20261130185054,accepted,trash,J158,outdoor,2026-12-07T09:45:20Z,,long white strip of paper towel among leaves
 20261130185112,accepted,trash,J30,outdoor,2026-12-07T09:45:21Z,,Quelch ice block wrapper among leaves
 20261130185119,accepted,trash,J3,outdoor,2026-12-07T09:45:21Z,,long printed pink and white plastic film among leaves by a wall
 20261130185126,accepted,plastic,J227,outdoor,2026-12-07T09:45:21Z,,flattened translucent plastic cup lid on grass
 20261130185139,accepted,plastic,J225,outdoor,2026-12-07T09:45:21Z,,rectangular plastic takeaway container on grass
-20261130185156,accepted,paper,J158,outdoor,2026-12-07T09:45:21Z,,dirty crumpled napkin or tissue on asphalt
+20261130185156,accepted,trash,J158,outdoor,2026-12-07T09:45:21Z,,dirty crumpled napkin or tissue on asphalt
 20261130185204,accepted,cardboard,J148,outdoor,2026-12-07T09:45:21Z,,sodden cardboard strips with plastic tape on asphalt
-20261130185208,accepted,paper,J158,outdoor,2026-12-07T09:45:21Z,,crumpled napkin or tissue among leaves
+20261130185208,accepted,trash,J158,outdoor,2026-12-07T09:45:21Z,,crumpled napkin or tissue among leaves
 20261130185217,accepted,trash,J4,outdoor,2026-12-07T09:45:21Z,,clear plastic bag with a suffocation warning on asphalt
 20261130185229,accepted,plastic,J227,outdoor,2026-12-07T09:45:21Z,,black plastic coffee cup lid among leaves
 20261130185238,accepted,trash,J4,outdoor,2026-12-07T09:45:21Z,,clear zip-lock bag among leaves
@@ -320,7 +320,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130185645,accepted,paper,J156,outdoor,2026-12-07T09:45:23Z,,small white pieces hidden in plants
 20261130185652,accepted,glass,,outdoor,2026-12-07T09:45:23Z,,many small broken glass pieces by a kerb
 20261130185700,accepted,plastic,J236,outdoor,2026-12-07T09:45:23Z,,plastic dental floss pick on asphalt
-20261130185707,accepted,paper,J158,outdoor,2026-12-07T09:45:23Z,,crumpled white tissue on asphalt
+20261130185707,accepted,trash,J158,outdoor,2026-12-07T09:45:23Z,,crumpled white tissue on asphalt
 20261130185715,accepted,paper,J158,outdoor,2026-12-07T09:45:23Z,,red and white striped paper straw among clover
 20261130185746,accepted,plastic,J227,outdoor,2026-12-07T09:45:23Z,,crushed white plastic lid on paving
 20261130185750,accepted,paper,J156,outdoor,2026-12-07T09:45:23Z,,folded printed white paper or card on asphalt
@@ -333,7 +333,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 20261130190001,accepted,trash,,outdoor,2026-12-07T09:45:24Z,,crushed light-blue tube or lighter with white bits on concrete
 20261130190004,accepted,trash,J195,outdoor,2026-12-07T09:45:24Z,,rusty Panasonic AA battery on concrete
 20261130190013,accepted,trash,,outdoor,2026-12-07T09:45:24Z,,"long printed strip ""Let's Play Games"" on gravel"
-20261130190021,accepted,paper,J158,outdoor,2026-12-07T09:45:24Z,,tissue or paper towel among clover
+20261130190021,accepted,trash,J158,outdoor,2026-12-07T09:45:24Z,,tissue or paper towel among clover
 20261130190029,accepted,trash,J257,outdoor,2026-12-07T09:45:24Z,,white foam packing sheet by a red barrier
 20261130190048,accepted,metal,J178,outdoor,2026-12-07T09:45:24Z,,can lid with its ring pull on gravel
 20261130190051,accepted,paper,J245,outdoor,2026-12-07T09:45:25Z,,round white plate with a ribbed rim on gravel

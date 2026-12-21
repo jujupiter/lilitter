@@ -119,10 +119,14 @@ It also scores our own photos as `own outdoor` (#52): one phone, one photographe
 sources come from. Some items were photographed several times, so a photo-level score counts them more than once.
 Its 3 photos with no class (food waste) have a J-code only and are left out until phase 2.
 
-Classes are by material, with one exception: **trash** also takes what would contaminate its material's recycling.
-Foam, plastic film and wrappers go to trash rather than plastic, and so do paper cups (J244), drink cartons
-(J150, J151) and cigarette packets (J152): paper lined with plastic or foil, which councils treat differently (#40).
-The J-code keeps them apart for phase 2. `benchmark.py` scores saved results against the current labels.
+The class is a **default sorting class**: the bin an item typically goes in, not its material (#54). The six
+classes follow materials, but **trash** takes whatever its material's recycling does not accept. Foam, plastic film
+and wrappers go to trash rather than plastic, and so do paper cups (J244), drink cartons (J150, J151) and cigarette
+packets (J152), which are paper lined with plastic or foil (#40), and tissues, napkins and paper towels (J158), which
+are paper but too short-fibred and soiled for paper recycling: people often put them in the recycling bin, and the
+class is there to give the expected answer, not the intuitive one. Rules vary by council: the class is a typical
+answer, and local advice (the app, #8) will come from the J-code. The material, for impact studies, also comes from
+the J-code: each code has one in `data/jlist.csv`. `benchmark.py` scores saved results against the current labels.
 
 The **development set** (`data/commons_dev/`, #40) chooses settings that the validation sets cannot: they come from
 the training sources, while the settings in question are about unfamiliar photos (e.g. the zero-shot weight of
