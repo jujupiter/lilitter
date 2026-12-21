@@ -11,12 +11,19 @@ searches for litter instead (`discarded "plastic bottle"`): it finds photos by t
 description (CirrusSearch syntax: "phrases", -word; OR does not combine with other words as expected). It feeds the
 development set (#40), with more product categories for the classes it lacks.
 
+With --train, the photos form a separate training pool (#42; data/commons_train_queries.csv by default): drink
+cartons and cigarette packets, which no other training source has. A photographer often uploads a series of
+near-identical shots, so an author belongs to one side only: a training candidate is left out if its author has any
+other candidate or a photo in the small test sets, and later test or development candidates are left out if their
+author is in the training pool. Photos with no author are left out of the training pool, as they can't be checked.
+
 Writes data/commons_candidates/candidates.csv (one row per photo, with the suggested class and J-code) and the
 thumbnails in data/commons_candidates/img/ (not in git). Safe to run again: photos already collected are kept, and
 max_files is a total per query, so a second run only tops a query up (e.g. after raising its max_files).
 
 usage: python collect_commons.py               collect up to max_files photos per query row
        python collect_commons.py --queries data/commons_dev_queries.csv
+       python collect_commons.py --train       collect the training pool from data/commons_train_queries.csv
        python collect_commons.py --dry-run     only count what each query would give
 """
 import argparse
@@ -36,6 +43,7 @@ from download_commons import API, THUMB_WIDTH, fetch, strip_query
 
 OUT = Path("data/commons_candidates")
 QUERIES = Path("data/commons_queries.csv")
+TRAIN_QUERIES = Path("data/commons_train_queries.csv")
 JLIST = Path("data/jlist.csv")
 EXISTING = ["data/commons_studio/sources.csv", "data/commons_outdoor/sources.csv"]
 
@@ -139,11 +147,18 @@ def usable(info):
     return bool(FREE.match(info["license"])) and not SKIP_TITLE.search(info["title"])
 
 
+def author(text):
+    return re.sub(r"\s+", " ", text or "").strip().lower()
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="only count the usable photos per query")
-    parser.add_argument("--queries", default=QUERIES, type=Path, help="queries file (default: %(default)s)")
+    parser.add_argument("--queries", type=Path, help=f"queries file (default: {QUERIES}, or {TRAIN_QUERIES} with --train)")
+    parser.add_argument("--train", action="store_true", help="collect for the training pool, with authors kept apart")
     args = parser.parse_args()
+    args.queries = args.queries or (TRAIN_QUERIES if args.train else QUERIES)
+    pool = "train" if args.train else ""
 
     jlist = pd.read_csv(JLIST)
     materials = dict(zip(jlist.jcode, jlist.material))
@@ -151,14 +166,21 @@ def main():
                                                                      "max_files"]).fillna("")
     csv = OUT / "candidates.csv"
     old = pd.read_csv(csv, dtype=str).fillna("") if csv.exists() else pd.DataFrame(columns=["title"])
-    taken = set(old.title)
+    old = old.reindex(columns=list(old.columns) + ["pool"] * ("pool" not in old)).fillna("")
+    taken, sha1s = set(old.title), set(old.get("commons_sha1", []))
+    others = set(old[old.pool != pool].get("artist", []))  # authors on the other side of the train/test line
     for f in EXISTING:  # photos already in the small test sets
-        taken |= set(pd.read_csv(f).title)
+        small = pd.read_csv(f)
+        taken |= set(small.title)
+        if args.train:
+            others |= set(small.artist.dropna())
+    others = {author(a) for a in others}
 
     rows = []
     for q in queries.itertuples():
         name = q.category or f"search: {q.search}"
-        need = int(q.max_files) - (old.query_category == name).sum() if "query_category" in old else int(q.max_files)
+        mine = old[(old.pool == pool) & (old.query_category == name)] if "query_category" in old else old.iloc[:0]
+        need = int(q.max_files) - len(mine)
         if need <= 0:
             print(f"{q.jcode or '(any)':<10} {name[:55]:<55} already has {q.max_files}")
             continue
@@ -168,7 +190,8 @@ def main():
         ids = sorted(files, key=lambda i: hashlib.md5(files[i].encode()).hexdigest())
         infos = []
         for i in range(0, len(ids), 50):
-            infos += [x for x in file_infos(ids[i:i + 50]) if usable(x)]
+            infos += [x for x in file_infos(ids[i:i + 50]) if usable(x) and x["commons_sha1"] not in sha1s
+                      and author(x["artist"]) not in others and (author(x["artist"]) or not args.train)]
             if len(infos) >= need:
                 break
             time.sleep(0.2)
@@ -176,7 +199,8 @@ def main():
         print(f"{q.jcode or '(any)':<10} {name[:55]:<55} {len(files):>5} files, {len(infos):>3} kept")
         for x in infos:
             taken.add(x["title"])
-            rows.append(dict(x, query_category=name, suggested_jcode=q.jcode,
+            sha1s.add(x["commons_sha1"])
+            rows.append(dict(x, query_category=name, pool=pool, suggested_jcode=q.jcode,
                              suggested_label=suggested_label(q.jcode, materials)))
 
     if args.dry_run:

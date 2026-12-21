@@ -1,0 +1,10 @@
+jcode,category,search,depth,max_files
+J150 J151,Brick-shaped food and drink cartons,,1,300
+J150,Milk cartons,,1,300
+J151,Juice boxes,,1,300
+J150 J151,Tetra Pak packages,,1,300
+J152,Cigarette packs,,1,400
+J152,,"""cigarette pack"" -museum",,200
+J152,,"""empty cigarette pack""",,200
+J150 J151,,"""drink carton""",,200
+J150,,"""milk carton"" -museum",,200
