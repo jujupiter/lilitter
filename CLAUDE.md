@@ -31,7 +31,7 @@ The goal is a model that anybody can use, including commercially, so every image
 
 - The split files (`data/splits_*.csv`) are committed and fixed, so every machine trains and tests on the same images.
   Never re-split without asking: a new split makes past results incomparable.
-- Test sets are never used for training. The Commons photos are for testing only.
+- Test sets are never used for training. The Commons photos and our own photos (`data/own_photos/`) are for testing only.
 - Report every test set, not only the best one. A 20-photo set moves 5 points per photo: say so when comparing.
 - To look at results again, pass the CSV in `results/` to `benchmark.py` rather than running the model again.
 

@@ -1,6 +1,8 @@
 """Evaluate one or more checkpoints on every benchmark: the test splits of trashnet, RealWaste and TACO,
 plus the Wikimedia Commons photos (never used for training): the 20-photo sets in data/commons_studio/ and
-data/commons_outdoor/, and the large set in data/commons_large/, scored as two benchmarks, studio and outdoor.
+data/commons_outdoor/, and the large set in data/commons_large/, scored as two benchmarks, studio and outdoor;
+and our own outdoor photos in data/own_photos/ (#15, #52): taken in Australia with one phone, by one person, they
+are independent of every training source, and are only ever used for testing.
 
 usage: python benchmark.py models/resnet50_mixed.pth
 Writes results/benchmark_<checkpoint>.csv with one prediction per image (and the run's energy to results/runs.csv), then prints the accuracy per class
@@ -20,6 +22,7 @@ from common import CLASSES, load_model, load_splits, measured_run, predict_all
 
 COMMONS = {"data/commons_studio": "commons studio", "data/commons_outdoor": "commons outdoor"}
 LARGE = "data/commons_large"  # one benchmark per setting (studio, outdoor)
+OWN = "data/own_photos"  # our own photos (#15): all outdoor, test only
 
 
 def benchmarks():
@@ -28,6 +31,8 @@ def benchmarks():
     # photos with no class (drink cartons, food waste) only have a J-code: they wait for phase 2
     large = pd.read_csv(f"{LARGE}/sources.csv").dropna(subset=["label"])
     commons.append(large.assign(benchmark="commons large " + large.setting))
+    if Path(f"{OWN}/sources.csv").exists():
+        commons.append(pd.read_csv(f"{OWN}/sources.csv").dropna(subset=["label"]).assign(benchmark="own outdoor"))
     df = pd.concat([d[["path", "label", "benchmark"]] for d in [tests] + commons], ignore_index=True)
     present = df.path.map(lambda p: Path(p).exists())
     if not present.all():  # e.g. Commons photos that could not be downloaded (see download_commons.py)
