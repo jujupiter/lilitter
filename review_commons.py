@@ -41,6 +41,8 @@ data/own_candidates/; --own --export writes them to data/own_photos/.
 With --captions, the page shows the photos already reviewed (accepted or several materials) and starts at the
 first one with no caption yet: Enter keeps the decision and saves the caption.
 
+With --ids ID,ID,..., the page shows only those photos (#56), e.g. a few to check again; with --own for ours.
+
 With --rejected, the page shows the photos already rejected, to mark the litter scenes with several materials
 (m) for the detection phase (#10): many were rejected as x before m was used for them. Each keeps its set.
 
@@ -50,6 +52,7 @@ usage: python review_commons.py            open the review page on http://127.0.
        python review_commons.py --own      review our own photos (--own --export to export them)
        python review_commons.py --rejected look through the rejected photos again for several materials
        python review_commons.py --captions add captions to the photos already reviewed (with --own: ours)
+       python review_commons.py --own --ids 20261126193432,20261126193442   only these photos
        python review_commons.py --export   write the accepted photos to data/commons_large/ (test set) and
                                            data/commons_dev/ (development set)
 """
@@ -76,7 +79,8 @@ OWN_DIR, OWN_EXPORT = Path("data/own_candidates"), {"": Path("data/own_photos")}
 LABEL_COLUMNS = ["id", "status", "label", "jcode", "setting", "reviewed_at", "set", "caption"]
 PORT = 8765
 FOCUS = ""  # "multiple" with --multiple: only the photos Claude suggested with that status; "dev" with --dev;
-# "rejected" with --rejected; "captions" with --captions
+# "rejected" with --rejected; "captions" with --captions; "ids" with --ids (only the photos in IDS)
+IDS = []
 
 
 def load_labels():
@@ -111,7 +115,7 @@ def page_data():
                 suggestions=({r["id"]: r for r in pd.read_csv(SUGGESTIONS, dtype=str).fillna("").to_dict("records")}
                              if SUGGESTIONS.exists() else {}),
                 jlist=jlist[["jcode", "name", "material"]].to_dict("records"),
-                focus=FOCUS)
+                focus=FOCUS, ids=IDS)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -187,6 +191,7 @@ def main():
     mode.add_argument("--dev", action="store_true", help="review photos for the development set")
     mode.add_argument("--rejected", action="store_true", help="look through the rejected photos again")
     mode.add_argument("--captions", action="store_true", help="add captions to the photos already reviewed")
+    mode.add_argument("--ids", help="only these photos: ids separated by commas")
     parser.add_argument("--own", action="store_true", help="our own photos, from prepare_own_photos.py")
     args = parser.parse_args()
     if args.own:
@@ -197,7 +202,14 @@ def main():
         return export()
     global FOCUS
     FOCUS = ("multiple" if args.multiple else "dev" if args.dev else "rejected" if args.rejected
-             else "captions" if args.captions else "")
+             else "captions" if args.captions else "ids" if args.ids else "")
+    if args.ids:
+        global IDS
+        IDS = [i.strip() for i in args.ids.split(",") if i.strip()]
+        known = set(pd.read_csv(CANDIDATES, dtype=str).id)
+        unknown = [i for i in IDS if i not in known]
+        if unknown or not IDS:
+            parser.error(f"not in {CANDIDATES}: {', '.join(unknown) or '(no id given)'}")
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}"
     print(f"Review page on {url} (Ctrl+C to stop; labels are saved as you go)")
@@ -279,9 +291,10 @@ async function load() {
   D.classes.concat(["(none)"]).forEach((c, k) => { const b = document.createElement("button");
     b.dataset.label = k < 6 ? c : ""; b.innerHTML = `<kbd>${k < 6 ? k + 1 : 0}</kbd> ${c}`;
     b.onclick = () => { cur.label = b.dataset.label; draw(); }; $("classes").append(b); });
-  showAll = D.focus !== "captions" && !Object.keys(D.suggestions).length;
+  showAll = !["captions", "ids"].includes(D.focus) && !Object.keys(D.suggestions).length;
   if (D.focus === "dev") document.querySelector("header b").textContent = "Commons review: development set";
   if (D.focus === "captions") document.querySelector("header b").textContent = "Review: captions";
+  if (D.focus === "ids") document.querySelector("header b").textContent = `Review: ${D.ids.length} chosen photos`;
   i = firstTodo(); show();
 }
 // with suggestions, only show what Claude would accept (and what you already reviewed), unless showAll;
@@ -294,9 +307,11 @@ const visible = c => { const l = D.labels[c.id], s = D.suggestions[c.id] || {};
   if (D.focus === "dev") return l ? l.set === "dev" : true;
   if (D.focus === "rejected") return !!l && l.status === "rejected";
   if (D.focus === "captions") return !!l && l.status !== "rejected";
+  if (D.focus === "ids") return D.ids.includes(c.id);
   return D.focus ? s.status === D.focus : !!l || s.status === "accepted"; };
 // still to do: not reviewed yet, or with --captions, no caption yet
-const todo = c => visible(c) && (D.focus === "captions" ? !D.labels[c.id].caption : !D.labels[c.id]);
+const todo = c => visible(c) && (D.focus === "captions" ? !D.labels[c.id].caption : D.focus === "ids" ? !checked.has(c.id) : !D.labels[c.id]);
+const checked = new Set();  // with --ids: the photos saved since the page opened
 const waiting = () => D.candidates.filter(todo).length;
 function step(from, dir) {
   for (let k = from + dir; k >= 0 && k < D.candidates.length; k += dir) if (visible(D.candidates[k])) return k;
@@ -331,7 +346,7 @@ function tally() {
   $("count").textContent = `${i + 1} / ${n}`;
   $("progress").style.width = `${100 * ls.length / n}%`;
   $("tally").textContent = `${ls.length} reviewed · ${acc.length} accepted (${acc.filter(l => l.setting === "studio").length} studio, ${acc.filter(l => l.setting === "outdoor").length} outdoor)` +
-    (showAll ? "" : ` · ${waiting()} ${D.focus === "captions" ? "captions" : "suggested"} to go`);
+    (showAll ? "" : ` · ${waiting()} ${D.focus === "captions" ? "captions" : D.focus === "ids" ? "chosen" : "suggested"} to go`);
 }
 let busy = false;  // a second key press while saving would skip a photo
 async function decide(status, setting = "") {
@@ -343,7 +358,7 @@ async function decide(status, setting = "") {
     const row = { id: D.candidates[i].id, set: l ? l.set : D.focus === "dev" ? "dev" : "", status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "", caption: cur.caption.trim() };
     const r = await fetch("/label", { method: "POST", body: JSON.stringify(row) });
     if (!r.ok) { alert("Not saved: " + await r.text()); return; }
-    D.labels[row.id] = row;
+    D.labels[row.id] = row; checked.add(row.id);
     const k = step(i, 1);
     if (k < 0) alert("No more photos to review for now (reload later: Claude may have suggested more).");
     else i = k;
