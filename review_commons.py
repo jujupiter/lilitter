@@ -7,14 +7,20 @@ Every decision is saved at once in data/commons_candidates/labels.csv, so a revi
 Rules: several items of the same material can be accepted as one class (leave the J-code empty if they differ);
 several materials -> m. A J-code only when it is clear (J7 is a drink bottle <= 0.5 l, J8 > 0.5 l).
 
-If data/commons_candidates/suggestions.csv exists (Claude's first pass: status, class, J-code, setting, reason),
-only the photos it suggests accepting are shown, pre-filled; press a to show every photo. A suggestion is never
-a label: only what you confirm is written to labels.csv.
+If data/commons_candidates/suggestions.csv exists (Claude's first pass: status, class, J-code, setting, reason,
+caption), only the photos it suggests accepting are shown, pre-filled; press a to show every photo. A suggestion is
+never a label: only what you confirm is written to labels.csv.
 
-Keys:  Enter      accept as pre-filled (class, J-code, studio or outdoor), go to the next photo
+Each photo also has a caption (#46): one line saying what it shows ("crushed Coca-Cola Zero can on asphalt"),
+pre-filled with the saved caption or else Claude's. Edit it with c (Enter or Esc to finish); it is saved with the
+decision and exported to sources.csv.
+
+Keys:  Enter      keep the pre-filled decision (accept with its class, J-code and setting; or keep a rejection
+                  or several materials), go to the next photo
        s / o      accept as studio / outdoor, go to the next photo
        1-6, 0     class: cardboard, glass, metal, paper, plastic, trash; 0 = none of them (ambiguous)
        j          edit the J-code (type a code or words from its name, Enter to confirm)
+       c          edit the caption (Enter or Esc to finish)
        x          reject (not a usable photo of litter)
        m          reject: several materials (a litter scene kept apart for the detection phase)
        ← →        previous / next photo        u   jump to the first photo not reviewed yet
@@ -33,6 +39,14 @@ With --train, the page shows the training pool (collect_commons.py --train, #42)
 packets whose authors have no photo on the test side. A photo of that pool always goes to the `train` set, whatever
 the mode it is reviewed in, and the training pool never shows with --dev.
 
+With --own, the same page reviews our own photos (#15) instead, prepared by prepare_own_photos.py in
+data/own_candidates/; --own --export writes them to data/own_photos/.
+
+With --captions, the page shows the photos already reviewed (accepted or several materials) and starts at the
+first one with no caption yet: Enter keeps the decision and saves the caption.
+
+With --ids ID,ID,..., the page shows only those photos (#56), e.g. a few to check again; with --own for ours.
+
 With --rejected, the page shows the photos already rejected, to mark the litter scenes with several materials
 (m) for the detection phase (#10): many were rejected as x before m was used for them. Each keeps its set.
 
@@ -40,7 +54,10 @@ usage: python review_commons.py            open the review page on http://127.0.
        python review_commons.py --multiple confirm the photos suggested as several materials
        python review_commons.py --dev      review photos for the development set
        python review_commons.py --train    review the training pool
+       python review_commons.py --own      review our own photos (--own --export to export them)
        python review_commons.py --rejected look through the rejected photos again for several materials
+       python review_commons.py --captions add captions to the photos already reviewed (with --own: ours)
+       python review_commons.py --own --ids 20261126193432,20261126193442   only these photos
        python review_commons.py --export   write the accepted photos to data/commons_large/ (test set),
                                            data/commons_dev/ (development set) and data/commons_train/ (training)
 """
@@ -63,11 +80,14 @@ CANDIDATES = DIR / "candidates.csv"
 LABELS = DIR / "labels.csv"
 SUGGESTIONS = DIR / "suggestions.csv"
 EXPORT = {"": Path("data/commons_large"), "dev": Path("data/commons_dev"), "train": Path("data/commons_train")}  # by the `set` column of labels.csv
-LABEL_COLUMNS = ["id", "status", "label", "jcode", "setting", "reviewed_at", "set"]
+OWN_DIR, OWN_EXPORT = Path("data/own_candidates"), {"": Path("data/own_photos")}  # with --own
+LABEL_COLUMNS = ["id", "status", "label", "jcode", "setting", "reviewed_at", "set", "caption"]
 CANDIDATE_COLUMNS = ["id", "title", "source", "license", "artist", "query_category", "suggested_label",
                      "suggested_jcode", "pool"]
 PORT = 8765
-FOCUS = ""  # "multiple" with --multiple: only the photos Claude suggested with that status; "dev" or "train" too
+FOCUS = ""  # "multiple" with --multiple: only the photos Claude suggested with that status; "dev" with --dev;
+# "train" with --train; "rejected" with --rejected; "captions" with --captions; "ids" with --ids (only the photos in IDS)
+IDS = []
 
 
 def load_labels():
@@ -81,6 +101,7 @@ SAVING = threading.Lock()  # the server is threaded: two saves at once would eac
 
 def save_label(row):
     row = {k: str(row.get(k, "") or "") for k in LABEL_COLUMNS}
+    row["caption"] = " ".join(row["caption"].split())[:300]  # one line: no newline can break the CSV row
     row["reviewed_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     with SAVING:
         labels = load_labels()
@@ -100,7 +121,7 @@ def page_data():
                 suggestions=({r["id"]: r for r in pd.read_csv(SUGGESTIONS, dtype=str).fillna("").to_dict("records")}
                              if SUGGESTIONS.exists() else {}),
                 jlist=jlist[["jcode", "name", "material"]].to_dict("records"),
-                focus=FOCUS)
+                focus=FOCUS, ids=IDS)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -157,8 +178,8 @@ def export_set(cands, labels, folder):
         shutil.copyfile(c.path, dest)
         rows.append(dict(path=str(dest), label=r.label, jcode=r.jcode, setting=r.setting, title=c.title,
                          license=c.license, artist=c.artist, source=c.source, image_url=c.image_url,
-                         commons_sha1=c.commons_sha1, sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),
-                         processing="original"))
+                         commons_sha1=c.commons_sha1, country=c.get("country", ""), sha256=hashlib.sha256(dest.read_bytes()).hexdigest(),
+                         processing="original", caption=r.caption))
     out = pd.DataFrame(rows)
     out.to_csv(folder / "sources.csv", index=False)
     # a relabelled photo moved to its new class folder: remove the copy left in the old one
@@ -176,11 +197,26 @@ def main():
     mode.add_argument("--dev", action="store_true", help="review photos for the development set")
     mode.add_argument("--train", action="store_true", help="review the training pool")
     mode.add_argument("--rejected", action="store_true", help="look through the rejected photos again")
+    mode.add_argument("--captions", action="store_true", help="add captions to the photos already reviewed")
+    mode.add_argument("--ids", help="only these photos: ids separated by commas")
+    parser.add_argument("--own", action="store_true", help="our own photos, from prepare_own_photos.py")
     args = parser.parse_args()
+    if args.own:
+        global DIR, CANDIDATES, LABELS, SUGGESTIONS, EXPORT
+        DIR, EXPORT = OWN_DIR, OWN_EXPORT
+        CANDIDATES, LABELS, SUGGESTIONS = DIR / "candidates.csv", DIR / "labels.csv", DIR / "suggestions.csv"
     if args.export:
         return export()
     global FOCUS
-    FOCUS = "multiple" if args.multiple else "dev" if args.dev else "train" if args.train else "rejected" if args.rejected else ""
+    FOCUS = ("multiple" if args.multiple else "dev" if args.dev else "train" if args.train else "rejected" if args.rejected
+             else "captions" if args.captions else "ids" if args.ids else "")
+    if args.ids:
+        global IDS
+        IDS = [i.strip() for i in args.ids.split(",") if i.strip()]
+        known = set(pd.read_csv(CANDIDATES, dtype=str).id)
+        unknown = [i for i in IDS if i not in known]
+        if unknown or not IDS:
+            parser.error(f"not in {CANDIDATES}: {', '.join(unknown) or '(no id given)'}")
     server = ThreadingHTTPServer(("127.0.0.1", PORT), Handler)
     url = f"http://127.0.0.1:{PORT}"
     print(f"Review page on {url} (Ctrl+C to stop; labels are saved as you go)")
@@ -236,6 +272,8 @@ a { color:var(--accent); }
     <div class="card"><div class="muted">J-code <kbd>j</kbd></div>
       <input id="jcode" list="jlist" placeholder="e.g. J175 or 'drinks cans'" autocomplete="off">
       <datalist id="jlist"></datalist><div id="jname" class="muted"></div></div>
+    <div class="card"><div class="muted">Caption <kbd>c</kbd>: what the photo shows</div>
+      <input id="caption" placeholder="e.g. 'crushed drink can on grass'" autocomplete="off" maxlength="300"></div>
     <div class="card"><div class="row">
       <button id="studio"><kbd>s</kbd> accept: studio</button>
       <button id="outdoor"><kbd>o</kbd> accept: outdoor</button></div>
@@ -244,7 +282,7 @@ a { color:var(--accent); }
       <button id="multiple"><kbd>m</kbd> several materials</button></div>
       <div class="row" style="margin-top:6px"><button id="asis"><kbd>Enter</kbd> accept as pre-filled</button></div></div>
     <div class="muted"><kbd>←</kbd> <kbd>→</kbd> previous / next, <kbd>u</kbd> first not reviewed,
-      <kbd>a</kbd> <span id="mode"></span>.
+      <kbd>a</kbd> <span id="mode"></span>, <kbd>c</kbd> caption.
       Studio: item on its own, plain or indoor background. Outdoor: litter where it was found.
       Several items of one material: accept them as one class.</div>
   </aside>
@@ -260,42 +298,51 @@ async function load() {
   D.classes.concat(["(none)"]).forEach((c, k) => { const b = document.createElement("button");
     b.dataset.label = k < 6 ? c : ""; b.innerHTML = `<kbd>${k < 6 ? k + 1 : 0}</kbd> ${c}`;
     b.onclick = () => { cur.label = b.dataset.label; draw(); }; $("classes").append(b); });
-  showAll = !Object.keys(D.suggestions).length;
+  showAll = !["captions", "ids"].includes(D.focus) && !Object.keys(D.suggestions).length;
   if (D.focus === "dev") document.querySelector("header b").textContent = "Commons review: development set";
   if (D.focus === "train") document.querySelector("header b").textContent = "Commons review: training pool";
+  if (D.focus === "captions") document.querySelector("header b").textContent = "Review: captions";
+  if (D.focus === "ids") document.querySelector("header b").textContent = `Review: ${D.ids.length} chosen photos`;
   i = firstTodo(); show();
 }
 // with suggestions, only show what Claude would accept (and what you already reviewed), unless showAll;
 // with --multiple (D.focus), only the photos Claude suggested as several materials; with --dev, the development
-// set: photos already reviewed for it, and every photo never reviewed
+// set: photos already reviewed for it, and every photo never reviewed; with --captions, the photos already reviewed
+// (not rejected), starting with those with no caption yet
 let showAll = false;
 const visible = c => { const l = D.labels[c.id], s = D.suggestions[c.id] || {};
   if (showAll) return true;
   if (D.focus === "dev") return c.pool !== "train" && (l ? l.set === "dev" : true);
   if (D.focus === "train") return c.pool === "train";
   if (D.focus === "rejected") return !!l && l.status === "rejected";
+  if (D.focus === "captions") return !!l && l.status !== "rejected";
+  if (D.focus === "ids") return D.ids.includes(c.id);
   return D.focus ? s.status === D.focus : !!l || s.status === "accepted"; };
-const waiting = () => D.candidates.filter(c => !D.labels[c.id] && visible(c)).length;
+// still to do: not reviewed yet, or with --captions, no caption yet
+const todo = c => visible(c) && (D.focus === "captions" ? !D.labels[c.id].caption : D.focus === "ids" ? !checked.has(c.id) : !D.labels[c.id]);
+const checked = new Set();  // with --ids: the photos saved since the page opened
+const waiting = () => D.candidates.filter(todo).length;
 function step(from, dir) {
   for (let k = from + dir; k >= 0 && k < D.candidates.length; k += dir) if (visible(D.candidates[k])) return k;
   return -1;
 }
-const firstTodo = () => { const k = D.candidates.findIndex(c => !D.labels[c.id] && visible(c)); return k < 0 ? i : k; };
+const firstTodo = () => { const k = D.candidates.findIndex(todo); return k < 0 ? i : k; };
 function show() {
   const c = D.candidates[i], l = D.labels[c.id], s = D.suggestions[c.id];
   cur = l ? { label: l.label, jcode: l.jcode, setting: l.setting }
     : s && s.status === "accepted" ? { label: s.label, jcode: s.jcode, setting: s.setting }
     : { label: c.suggested_label, jcode: c.suggested_jcode.split(" ")[0] || "", setting: "" };
   // a query suggestion with several codes (e.g. "J7 J8") keeps them all as a hint, the first is pre-filled
+  cur.caption = (l && l.caption) || (s && s.caption) || "";
   $("img").src = `/img/${c.id}.jpg`;
   $("title").innerHTML = `<a href="${c.source}" target="_blank" rel="noopener">${esc(c.title)}</a>`;
   $("meta").textContent = `${c.license} · ${c.artist.slice(0, 80)} · from “${c.query_category}”` +
     (c.suggested_jcode.includes(" ") ? ` · suggested ${c.suggested_jcode}` : "");
   $("state").innerHTML = (l ? `<span class="status ${l.status}">${l.status}</span>${l.setting ? " · " + l.setting : ""}` : "not reviewed") +
-    (s ? `<br>Claude: ${esc([s.status, s.label, s.jcode, s.setting].filter(Boolean).join(" · "))} (${esc(s.confidence)}): ${esc(s.reason)}` : "");
+    (s && s.status ? `<br>Claude: ${esc([s.status, s.label, s.jcode, s.setting].filter(Boolean).join(" · "))} (${esc(s.confidence)}): ${esc(s.reason)}` : "");
   $("mode").textContent = showAll ? "only Claude's suggested photos" : "every photo";
-  $("asis").innerHTML = "<kbd>Enter</kbd> " + (prefilled() === "multiple" ? "confirm: several materials" : "accept as pre-filled");
-  $("jcode").value = cur.jcode; draw(); tally();
+  $("asis").innerHTML = "<kbd>Enter</kbd> " + (prefilled() === "multiple" ? "confirm: several materials" : prefilled() === "rejected" ? "keep: rejected" : "accept as pre-filled");
+  $("jcode").value = cur.jcode; $("caption").value = cur.caption; draw(); tally();
   const next = D.candidates[step(i, 1)]; if (next) new Image().src = `/img/${next.id}.jpg`;
 }
 function draw() {
@@ -308,7 +355,7 @@ function tally() {
   $("count").textContent = `${i + 1} / ${n}`;
   $("progress").style.width = `${100 * ls.length / n}%`;
   $("tally").textContent = `${ls.length} reviewed · ${acc.length} accepted (${acc.filter(l => l.setting === "studio").length} studio, ${acc.filter(l => l.setting === "outdoor").length} outdoor)` +
-    (showAll ? "" : ` · ${waiting()} suggested to go`);
+    (showAll ? "" : ` · ${waiting()} ${D.focus === "captions" ? "captions" : D.focus === "ids" ? "chosen" : "suggested"} to go`);
 }
 let busy = false;  // a second key press while saving would skip a photo
 async function decide(status, setting = "") {
@@ -319,10 +366,10 @@ async function decide(status, setting = "") {
     // photos always go to training, as their authors were kept apart from the test side
     const c = D.candidates[i], l = D.labels[c.id];
     const set = l ? l.set : c.pool === "train" ? "train" : D.focus === "dev" ? "dev" : "";
-    const row = { id: c.id, set, status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "" };
+    const row = { id: c.id, set, status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "", caption: cur.caption.trim() };
     const r = await fetch("/label", { method: "POST", body: JSON.stringify(row) });
     if (!r.ok) { alert("Not saved: " + await r.text()); return; }
-    D.labels[row.id] = row;
+    D.labels[row.id] = row; checked.add(row.id);
     const k = step(i, 1);
     if (k < 0) alert("No more photos to review for now (reload later: Claude may have suggested more).");
     else i = k;
@@ -343,11 +390,16 @@ $("studio").onclick = () => decide("accepted", "studio");
 $("outdoor").onclick = () => decide("accepted", "outdoor");
 $("reject").onclick = () => decide("rejected");
 $("multiple").onclick = () => decide("multiple");
-// Enter keeps the pre-filled decision: several materials if that is what was suggested or saved, else accept
+// Enter keeps the pre-filled decision: several materials or rejected if that is what was suggested or saved, else
+// accept (a saved rejection used to become an accepted photo with no class)
 const prefilled = () => { const c = D.candidates[i], l = D.labels[c.id]; return (l || D.suggestions[c.id] || {}).status; };
-const asis = () => prefilled() === "multiple" ? decide("multiple") : decide("accepted", cur.setting || "studio");
+const asis = () => prefilled() === "multiple" ? decide("multiple") : prefilled() === "rejected" ? decide("rejected")
+  : decide("accepted", cur.setting || "studio");
 $("asis").onclick = asis;
 $("jcode").addEventListener("change", () => { cur.jcode = findJcode($("jcode").value); $("jcode").value = cur.jcode; draw(); });
+$("caption").addEventListener("input", () => { cur.caption = $("caption").value; });
+// typing a caption must not trigger the keys below; Enter or Esc only leave the field (Enter again saves)
+$("caption").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === "Escape") { e.preventDefault(); $("caption").blur(); } e.stopPropagation(); });
 $("jcode").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === "Escape") { $("jcode").dispatchEvent(new Event("change")); $("jcode").blur(); } e.stopPropagation(); });
 document.addEventListener("keydown", e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -360,6 +412,7 @@ document.addEventListener("keydown", e => {
   else if (k === "m") decide("multiple");
   else if (k === "Enter") asis();
   else if (k === "j") { e.preventDefault(); $("jcode").select(); }
+  else if (k === "c") { e.preventDefault(); const f = $("caption"); f.focus(); f.setSelectionRange(f.value.length, f.value.length); }
   else if (k === "ArrowLeft" && step(i, -1) >= 0) { i = step(i, -1); show(); }
   else if (k === "ArrowRight" && step(i, 1) >= 0) { i = step(i, 1); show(); }
   else if (k === "u") { i = firstTodo(); show(); }

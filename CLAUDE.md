@@ -2,7 +2,7 @@
 
 A litter classifier that anyone can use for free, built in three phases:
 
-1. **One item per photo, 6 materials** (trashnet classes) ← *current*
+1. **One item per photo, 6 classes** (trashnet's, used as default sorting classes: see README) ← *current*
 2. **Finer categories:** the EU Joint List of Litter Categories (J-codes, `data/jlist.csv`)
 3. **Several items per photo:** object detection with D-FINE (#10)
 
@@ -31,7 +31,7 @@ The goal is a model that anybody can use, including commercially, so every image
 
 - The split files (`data/splits_*.csv`) are committed and fixed, so every machine trains and tests on the same images.
   Never re-split without asking: a new split makes past results incomparable.
-- Test sets are never used for training. The Commons photos are for testing only.
+- Test sets are never used for training. The Commons photos and our own photos (`data/own_photos/`) are for testing only.
 - Report every test set, not only the best one. A 20-photo set moves 5 points per photo: say so when comparing.
 - To look at results again, pass the CSV in `results/` to `benchmark.py` rather than running the model again.
 
@@ -74,7 +74,8 @@ gCO₂e per training run of a kept model, and later per photo classified in the 
 ## Responsible use
 
 - Be honest about limits: publish accuracy per test set, including the weak ones (outdoor litter), in the model card.
-- The model suggests a material or a J-code; it does not decide how to sort waste. Local recycling rules vary.
+- The model suggests a default sorting class or a J-code; it does not decide how to sort waste. Local recycling rules vary.
+  The class is the typical bin, not the material: the material comes from the J-code (`data/jlist.csv`).
 - The data comes mostly from a few countries; packaging differs elsewhere. Say so, and test on other places when we can.
 - Street photos can show people and number plates: never use them to identify anyone, and blur them before publishing.
 

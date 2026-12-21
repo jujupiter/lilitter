@@ -34,7 +34,8 @@ with no class far below the others. Every test set is still reported, including 
 | `zero_shot.py` | Score a CLIP or SigLIP model on every test set with no training: it picks the class whose description fits best | splits files, `data/commons_*` | `results/benchmark_zeroshot_<model>.csv` |
 | `predict.py` | Classify your own images (top 3) | a checkpoint | |
 | `collect_commons.py` | Collect candidate photos from Commons by J-code: product categories for the test set, litter searches (`--queries`) for the development set | `data/commons_queries.csv` or `data/commons_dev_queries.csv`, `data/jlist.csv` | `data/commons_candidates/` |
-| `review_commons.py` | Review those candidates in the browser (class, J-code, studio or outdoor), then export them | `data/commons_candidates/` (with `suggestions.csv` if present) | `labels.csv`, `data/commons_large/`, `data/commons_dev/` |
+| `review_commons.py` | Review those candidates in the browser (class, J-code, studio or outdoor), then export them | `data/commons_candidates/` (with `suggestions.csv` if present) | `labels.csv`, `data/commons_large/`, `data/commons_dev/`; with `--own`, `data/own_photos/` |
+| `prepare_own_photos.py` | Prepare our own photos (#15) for review: upright, scaled-down copies with no metadata (no GPS), the country given by hand | a local folder of photos | `data/own_candidates/` |
 | `.github/workflows/photo-reminder.yml` | Comment on #15 every morning, as a reminder to photograph litter | | a comment on #15 |
 
 ## Data
@@ -47,6 +48,7 @@ with no class far below the others. Every test set is still reported, including 
 | `data/commons_studio/` | 20 product-style photos from Wikimedia Commons | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 | `data/commons_outdoor/` | 20 outdoor photos from Wikimedia Commons | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 | `data/commons_large/` | 537 reviewed Commons photos (345 studio, 192 outdoor), with class, J-code and setting | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
+| `data/own_photos/` | Our own photos (#15): 333 outdoor photos taken in Australia, with class, J-code and caption; test only | ours (author and licence to be chosen) | `sources.csv` only; originals kept locally |
 | `data/commons_dev/` | Development set: more reviewed Commons photos, used to choose settings (never to train or test) | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 
 Every source has its own train/val/test split. TACO crops from the same photo stay in the same split.
@@ -82,6 +84,13 @@ python review_commons.py --rejected # look through the rejected photos again, to
 python collect_commons.py --queries data/commons_dev_queries.csv
 python review_commons.py --dev
 python review_commons.py --export
+
+# our own photos (#15): the originals stay in a local folder, out of the repository
+python prepare_own_photos.py ~/path/to/photos --country Australia
+python review_commons.py --own            # same page and keys
+python review_commons.py --own --captions # captions for the photos already reviewed (#46)
+python review_commons.py --own --ids 20261126193432,20261126193442   # only these photos, to check them again (#56)
+python review_commons.py --own --export   # -> data/own_photos/
 ```
 
 `data/commons_queries.csv` lists Commons categories by product ("Beverage cans"): Commons files a photo there for
@@ -99,13 +108,26 @@ Only what a person confirms goes into `labels.csv`. On a 100-photo pilot, Claude
 whether to keep each one, and on every class where both accepted it; most of the disagreements came from the two rules
 now in the page (several items of one material are accepted; several materials are kept for detection).
 
+Each photo also gets a **caption** (#46): one line saying what it shows, e.g. "crushed Coca-Cola Zero can on asphalt"
+or "white crumpled sheet, likely a wet wipe". It is a free-text field on the review page (`c` to edit), pre-filled with
+Claude's caption from `suggestions.csv`, saved in `labels.csv` with the decision and exported to `sources.csv`. Captions
+help with phase 2 (J-codes), with looking at the model's errors, and with saying in the model card what a set contains.
+`--captions` shows the photos already reviewed, starting at the first with no caption. For those, `suggestions.csv`
+has rows with a caption only (no status), which pre-fill the caption and change nothing else.
+
 `benchmark.py` scores the exported set as two benchmarks, `commons large studio` and `commons large outdoor`.
+It also scores our own photos as `own outdoor` (#52): one phone, one photographer, places none of the training
+sources come from. Some items were photographed several times, so a photo-level score counts them more than once.
 Its 3 photos with no class (food waste) have a J-code only and are left out until phase 2.
 
-Classes are by material, with one exception: **trash** also takes what would contaminate its material's recycling.
-Foam, plastic film and wrappers go to trash rather than plastic, and so do paper cups (J244), drink cartons
-(J150, J151) and cigarette packets (J152): paper lined with plastic or foil, which councils treat differently (#40).
-The J-code keeps them apart for phase 2. `benchmark.py` scores saved results against the current labels.
+The class is a **default sorting class**: the bin an item typically goes in, not its material (#54). The six
+classes follow materials, but **trash** takes whatever its material's recycling does not accept. Foam, plastic film
+and wrappers go to trash rather than plastic, and so do paper cups (J244), drink cartons (J150, J151) and cigarette
+packets (J152), which are paper lined with plastic or foil (#40), and tissues, napkins and paper towels (J158), which
+are paper but too short-fibred and soiled for paper recycling: people often put them in the recycling bin, and the
+class is there to give the expected answer, not the intuitive one. Rules vary by council: the class is a typical
+answer, and local advice (the app, #8) will come from the J-code. The material, for impact studies, also comes from
+the J-code: each code has one in `data/jlist.csv`. `benchmark.py` scores saved results against the current labels.
 
 The **development set** (`data/commons_dev/`, #40) chooses settings that the validation sets cannot: they come from
 the training sources, while the settings in question are about unfamiliar photos (e.g. the zero-shot weight of
@@ -177,6 +199,7 @@ python train_mixed.py                 # trashnet + RealWaste + TACO -> models/re
 python train_mixed.py --arch resnet18 # any model from ARCHS in common.py
 python probe_siglip.py                # SigLIP encoder frozen, head only -> models/siglip_base_probe.pth
 python probe_siglip.py --zero-shot-weight 0.5   # half probe, half zero-shot head -> models/siglip_base_probe_zs50.pth
+python probe_siglip.py --arch siglip_large --zero-shot-weight dev   # SigLIP-large -> models/siglip_large_probe_zsdev.pth
 
 # Evaluation
 python benchmark.py models/resnet50_mixed.pth
@@ -199,9 +222,9 @@ Models (`--arch`): `resnet18`, `resnet50` (default), `efficientnet_b0`, `convnex
 torchvision, and `dinov2_small`, `dinov2_base` from Hugging Face (Apache 2.0, safetensors weights; train them with
 a lower rate, e.g. `--lr 2e-5`). Checkpoints store their architecture, so `benchmark.py` and `predict.py`
 work out the model to build by themselves.
-`siglip_base` (SigLIP's image encoder, Apache 2.0) has its own preprocessing, a 224 × 224 resize with no crop, and
-is trained by `probe_siglip.py` rather than `train_mixed.py`: the encoder stays frozen and only its head learns. The
-probe encodes each image once and caches the features in `models/features_siglip_base.pt`, so a second run only
+`siglip_base` and `siglip_large` (SigLIP's image encoders, Apache 2.0) have their own preprocessing, a square
+resize with no crop (224 and 256 px), and are trained by `probe_siglip.py` rather than `train_mixed.py`: the encoder stays frozen and only its head learns. The
+probe encodes each image once and caches the features in `models/features_<arch>.pt`, so a second run only
 encodes new images. `--zero-shot-weight W` blends the trained head with the zero-shot one of `zero_shot.py` (also a
 linear head on the same features): W is fixed beforehand, or chosen on the development set with
 `--zero-shot-weight dev`, never tuned on the test sets. `--limit N` checks that the
