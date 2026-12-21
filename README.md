@@ -48,6 +48,7 @@ with no class far below the others. Every test set is still reported, including 
 | `data/commons_studio/` | 20 product-style photos from Wikimedia Commons | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 | `data/commons_outdoor/` | 20 outdoor photos from Wikimedia Commons | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 | `data/commons_large/` | 537 reviewed Commons photos (345 studio, 192 outdoor), with class, J-code and setting | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
+| `data/own_photos/` | Our own photos (#15): 333 outdoor photos taken in Australia, with class, J-code and caption; test only | ours (author and licence to be chosen) | `sources.csv` only; originals kept locally |
 | `data/commons_dev/` | Development set: more reviewed Commons photos, used to choose settings (never to train or test) | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 
 Every source has its own train/val/test split. TACO crops from the same photo stay in the same split.
@@ -114,6 +115,8 @@ help with phase 2 (J-codes), with looking at the model's errors, and with saying
 has rows with a caption only (no status), which pre-fill the caption and change nothing else.
 
 `benchmark.py` scores the exported set as two benchmarks, `commons large studio` and `commons large outdoor`.
+It also scores our own photos as `own outdoor` (#52): one phone, one photographer, places none of the training
+sources come from. Some items were photographed several times, so a photo-level score counts them more than once.
 Its 3 photos with no class (food waste) have a J-code only and are left out until phase 2.
 
 Classes are by material, with one exception: **trash** also takes what would contaminate its material's recycling.
