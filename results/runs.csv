@@ -30,3 +30,4 @@ date,script,model,outcome,duration_s,hardware,energy_kwh,emissions_gco2e,locatio
 2026-12-21T02:34:07Z,probe_siglip.py,models/siglip_base_probe_zsdev.pth,failed,0,i386,,,
 2026-12-21T02:37:48Z,probe_siglip.py,models/siglip_base_probe_zsdev.pth,done,147,Intel(R) Core(TM) i5-8279U CPU @ 2.40GHz,0.000576,0.316,AUS
 2026-12-21T02:38:53Z,probe_siglip.py,models/siglip_base_probe_zs100.pth,done,47,Intel(R) Core(TM) i5-8279U CPU @ 2.40GHz,0.000165,0.091,AUS
+2026-12-21T05:18:30Z,probe_siglip.py,models/siglip_base_probe_zsdev.pth,done,136,Intel(R) Core(TM) i5-8279U CPU @ 2.40GHz,0.000525,0.288,AUS

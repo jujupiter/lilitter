@@ -331,7 +331,8 @@ function step(from, dir) {
 const firstTodo = () => { const k = D.candidates.findIndex(todo); return k < 0 ? i : k; };
 function show() {
   const c = D.candidates[i], l = D.labels[c.id], s = D.suggestions[c.id];
-  cur = l ? { label: l.label, jcode: l.jcode, setting: l.setting }
+  // a saved rejection has no class: changing it to accepted must start from the suggestion, not from an empty class
+  cur = l && l.status === "accepted" ? { label: l.label, jcode: l.jcode, setting: l.setting }
     : s && s.status === "accepted" ? { label: s.label, jcode: s.jcode, setting: s.setting }
     : { label: c.suggested_label, jcode: c.suggested_jcode.split(" ")[0] || "", setting: "" };
   // a query suggestion with several codes (e.g. "J7 J8") keeps them all as a hint, the first is pre-filled
@@ -367,6 +368,7 @@ async function decide(status, setting = "") {
     // a photo stays in the set it was first reviewed for, so the test set never changes; the training pool's
     // photos always go to training, as their authors were kept apart from the test side
     const c = D.candidates[i], l = D.labels[c.id];
+    if (status === "accepted" && !cur.label && !confirm("Accept with no class?")) return;
     const set = l ? l.set : c.pool === "train" ? "train" : D.focus === "dev" ? "dev" : "";
     const row = { id: c.id, set, status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "", caption: cur.caption.trim() };
     const r = await fetch("/label", { method: "POST", body: JSON.stringify(row) });

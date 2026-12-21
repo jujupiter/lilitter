@@ -3105,51 +3105,7 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 12570331,rejected,,,,2026-12-21T04:18:58Z,train,open Parliament pack with cigarettes
 16087911,rejected,,,,2026-12-21T04:18:59Z,train,
 16087418,rejected,,,,2026-12-21T04:19:00Z,train,
-9880775,accepted,trash,J152,studio,2026-12-21T04:19:06Z,train,Gauloises cigarette pack on a blue cloth
-78452878,rejected,,,,2026-12-21T04:19:07Z,train,
-83737651,rejected,,,,2026-12-21T04:19:10Z,train,"worn Capstan cigarette packet, open"
-24823403,rejected,,,,2026-12-21T04:19:11Z,train,
-141618682,accepted,trash,J152,studio,2026-12-21T04:19:12Z,train,"Marlboro cigarette pack, front"
-198433727,rejected,,,,2026-12-21T04:19:13Z,train,
-16144094,rejected,,,,2026-12-21T04:19:14Z,train,three Chesterfield cigarette packs on marble
-12571904,rejected,,,,2026-12-21T04:19:15Z,train,"open Marlboro pack, close up"
-17911840,rejected,,,,2026-12-21T04:19:16Z,train,Delicados cigarette pack on wood
-88897617,rejected,,,,2026-12-21T04:19:18Z,train,old Senior Service cigarette pack
-16655469,rejected,,,,2026-12-21T04:19:19Z,train,
-84368432,rejected,,,,2026-12-21T04:19:20Z,train,worn old Army Club cigarette packet
-429808,multiple,,,,2026-12-21T04:19:23Z,train,Marlboro pack on the ground with two small photos (several materials)
-25836506,rejected,,,,2026-12-21T04:19:25Z,train,
-83737606,rejected,,,,2026-12-21T04:19:26Z,train,"two packs, foil and a small plastic bag in a row (several materials)"
-145817393,accepted,trash,J152,studio,2026-12-21T04:19:28Z,train,three Chesterfield cigarette packs on marble
-193512201,rejected,,,,2026-12-21T04:19:32Z,train,
-8676440,rejected,,,,2026-12-21T04:19:33Z,train,Upmann pack with cigarettes sticking out
-5841476,accepted,trash,,studio,2026-12-21T04:19:34Z,train,Lucky Strike pack and a cigarette on a table
 180455149,accepted,trash,J152,studio,2026-12-21T04:19:35Z,train,side of a cigarillo box
-148511587,rejected,,,,2026-12-21T04:19:37Z,train,
-5863418,rejected,,,,2026-12-21T04:19:42Z,train,torn cigarette pack with two cigarettes
-53147624,rejected,,,,2026-12-21T04:19:43Z,train,
-180455150,rejected,,,,2026-12-21T04:19:44Z,train,side of a cigarillo box
-142736245,rejected,,,,2026-12-21T04:19:45Z,train,
-93801975,rejected,,,,2026-12-21T04:19:46Z,train,
-44541088,rejected,,,,2026-12-21T04:19:47Z,train,
-47935933,rejected,,,,2026-12-21T04:19:48Z,train,Marlboro cigarette pack
-10786494,rejected,,,,2026-12-21T04:19:49Z,train,Juwel cigarette pack with a tax stamp
-4915924,rejected,,,,2026-12-21T04:19:49Z,train,three Marlboro cigarette packs
-173027735,rejected,,,,2026-12-21T04:19:51Z,train,
-26099605,rejected,,,,2026-12-21T04:19:52Z,train,Pueblo rolling tobacco pouch
-62533315,rejected,,,,2026-12-21T04:19:52Z,train,"old Gold Flake Honeydew cigarette pack, front"
-2597968,rejected,,,,2026-12-21T04:19:55Z,train,two Classic cigarette packs in cellophane
-55920070,rejected,,,,2026-12-21T04:19:56Z,train,
-126302904,rejected,,,,2026-12-21T04:19:58Z,train,Treff rolling tobacco pouch
-56218015,rejected,,,,2026-12-21T04:20:00Z,train,Marlboro cigarette pack on a laptop
-54787537,accepted,trash,J152,outdoor,2026-12-21T04:20:04Z,train,Chesterfield cigarette pack in grass at night
-48035885,rejected,,,,2026-12-21T04:20:05Z,train,Marlboro Gold cigarette pack held in a hand
-94830871,rejected,,,,2026-12-21T04:20:08Z,train,
-8793221,accepted,trash,J152,studio,2026-12-21T04:20:10Z,train,Lucky Strike cigarette pack with a tax stamp
-88897573,accepted,trash,J152,studio,2026-12-21T04:20:11Z,train,old State Express cigarette pack
-48005608,accepted,trash,J152,studio,2026-12-21T04:20:14Z,train,stack of Navy Cut cigarette packs
-30288585,accepted,trash,J152,studio,2026-12-21T04:20:14Z,train,Marlboro Gold cigarette pack
-193361870,accepted,trash,J152,studio,2026-12-21T04:20:15Z,train,paper-wrapped Polish cigarette packet
 75561398,rejected,,,,2026-12-21T04:20:18Z,train,
 26332348,rejected,,,,2026-12-21T04:20:20Z,train,
 80800319,accepted,trash,J152,studio,2026-12-21T04:20:21Z,train,Camel cigarette pack on a woven mat
@@ -3640,3 +3596,74 @@ id,status,label,jcode,setting,reviewed_at,set,caption
 161941065,rejected,,,,2026-12-21T04:31:09Z,train,
 163461959,rejected,,,,2026-12-21T04:31:09Z,train,
 163974415,rejected,,,,2026-12-21T04:31:09Z,train,
+16297878,accepted,trash,J152,studio,2026-12-21T05:08:44Z,train,gold cigarette pack seen from the side
+9880775,accepted,trash,J152,studio,2026-12-21T05:08:46Z,train,Gauloises cigarette pack on a blue cloth
+78452878,rejected,,,,2026-12-21T05:08:48Z,train,
+83737651,rejected,,,,2026-12-21T05:08:52Z,train,"worn Capstan cigarette packet, open"
+24823403,rejected,,,,2026-12-21T05:08:53Z,train,
+141618682,accepted,trash,J152,studio,2026-12-21T05:08:54Z,train,"Marlboro cigarette pack, front"
+198433727,rejected,,,,2026-12-21T05:08:55Z,train,
+16144094,rejected,,,,2026-12-21T05:09:00Z,train,three Chesterfield cigarette packs on marble
+12571904,rejected,,,,2026-12-21T05:09:01Z,train,"open Marlboro pack, close up"
+17911840,rejected,,,,2026-12-21T05:09:03Z,train,Delicados cigarette pack on wood
+88897617,rejected,,,,2026-12-21T05:09:04Z,train,old Senior Service cigarette pack
+16655469,rejected,,,,2026-12-21T05:09:05Z,train,
+84368432,rejected,,,,2026-12-21T05:09:10Z,train,worn old Army Club cigarette packet
+429808,multiple,,,,2026-12-21T05:09:29Z,train,Marlboro pack on the ground with two small photos (several materials)
+25836506,rejected,,,,2026-12-21T05:09:33Z,train,
+83737606,rejected,,,,2026-12-21T05:09:35Z,train,"two packs, foil and a small plastic bag in a row (several materials)"
+145817393,accepted,trash,J152,studio,2026-12-21T05:09:39Z,train,three Chesterfield cigarette packs on marble
+193512201,rejected,,,,2026-12-21T05:09:41Z,train,
+8676440,rejected,,,,2026-12-21T05:09:43Z,train,Upmann pack with cigarettes sticking out
+5841476,accepted,trash,,studio,2026-12-21T05:09:48Z,train,Lucky Strike pack and a cigarette on a table
+148511587,rejected,,,,2026-12-21T05:10:02Z,train,
+5863418,rejected,,,,2026-12-21T05:10:03Z,train,torn cigarette pack with two cigarettes
+53147624,rejected,,,,2026-12-21T05:10:04Z,train,
+180455150,rejected,,,,2026-12-21T05:10:06Z,train,side of a cigarillo box
+142736245,rejected,,,,2026-12-21T05:10:07Z,train,
+93801975,rejected,,,,2026-12-21T05:10:11Z,train,
+44541088,rejected,,,,2026-12-21T05:10:15Z,train,
+47935933,rejected,,,,2026-12-21T05:10:17Z,train,Marlboro cigarette pack
+10786494,rejected,,,,2026-12-21T05:10:18Z,train,Juwel cigarette pack with a tax stamp
+4915924,rejected,,,,2026-12-21T05:10:21Z,train,three Marlboro cigarette packs
+173027735,rejected,,,,2026-12-21T05:10:26Z,train,
+26099605,rejected,,,,2026-12-21T05:10:27Z,train,Pueblo rolling tobacco pouch
+62533315,rejected,,,,2026-12-21T05:10:28Z,train,"old Gold Flake Honeydew cigarette pack, front"
+2597968,rejected,,,,2026-12-21T05:10:31Z,train,two Classic cigarette packs in cellophane
+55920070,rejected,,,,2026-12-21T05:10:35Z,train,
+126302904,rejected,,,,2026-12-21T05:10:36Z,train,Treff rolling tobacco pouch
+56218015,rejected,,,,2026-12-21T05:10:39Z,train,Marlboro cigarette pack on a laptop
+54787537,accepted,trash,J152,outdoor,2026-12-21T05:10:41Z,train,Chesterfield cigarette pack in grass at night
+48035885,rejected,,,,2026-12-21T05:10:43Z,train,Marlboro Gold cigarette pack held in a hand
+94830871,rejected,,,,2026-12-21T05:10:44Z,train,
+8793221,accepted,trash,J152,studio,2026-12-21T05:10:52Z,train,Lucky Strike cigarette pack with a tax stamp
+88897573,accepted,trash,J152,studio,2026-12-21T05:10:53Z,train,old State Express cigarette pack
+48005608,accepted,trash,J152,studio,2026-12-21T05:10:54Z,train,stack of Navy Cut cigarette packs
+30288585,accepted,trash,J152,studio,2026-12-21T05:10:55Z,train,Marlboro Gold cigarette pack
+193361870,accepted,trash,J152,studio,2026-12-21T05:10:56Z,train,paper-wrapped Polish cigarette packet
+204095390,multiple,,,,2026-12-21T05:11:31Z,train,Arla milk carton next to a drink can on a table
+2516268,multiple,,,,2026-12-21T05:11:41Z,train,Koldskål carton with a bag of biscuits and a bowl
+102333510,accepted,trash,J151,studio,2026-12-21T05:11:45Z,train,"Oatly oat drink carton, side view"
+102333496,accepted,trash,J151,studio,2026-12-21T05:11:46Z,train,Oatly Barista oat drink carton
+100369567,accepted,trash,J151,studio,2026-12-21T05:11:47Z,train,Three Oatly oat drink cartons stacked
+102333370,accepted,trash,J151,studio,2026-12-21T05:11:49Z,train,Oatly Barista oat drink carton
+155892104,accepted,trash,J150,studio,2026-12-21T05:11:50Z,train,Arla filmjölk (soured milk) 1 litre carton
+204095283,multiple,,,,2026-12-21T05:11:53Z,train,Arla milk carton next to a glass bottle
+43144743,accepted,trash,J150,outdoor,2026-12-21T05:12:06Z,train,Tetra Classic tetrahedral milk carton on display
+43144744,accepted,trash,,studio,2026-12-21T05:12:08Z,train,"Two Tetra Classic tetrahedral cartons, milk and juice"
+17711329,accepted,trash,J151,studio,2026-12-21T05:12:08Z,train,Tetra Classic tetrahedral coffee cream carton
+126280335,accepted,trash,J150,studio,2026-12-21T05:12:10Z,train,Chocomel chocolate milk carton
+126280337,accepted,trash,J150,studio,2026-12-21T05:12:10Z,train,"Chocomel chocolate milk carton, back"
+126280338,accepted,trash,J150,studio,2026-12-21T05:12:11Z,train,"Chocomel chocolate milk carton, side"
+126280334,accepted,trash,J150,studio,2026-12-21T05:12:12Z,train,Top of a Chocomel chocolate milk carton with its cap
+14530381,accepted,trash,J151,outdoor,2026-12-21T05:12:16Z,train,Olive oil and rapeseed oil cartons on a tree stump
+126280339,accepted,trash,J150,studio,2026-12-21T05:12:18Z,train,Chocomel chocolate milk carton
+126280336,accepted,trash,J150,studio,2026-12-21T05:12:19Z,train,Chocomel chocolate milk carton
+83785217,rejected,,,,2026-12-21T05:12:21Z,train,Tatra milk cartons in a cardboard tray
+83785215,rejected,,,,2026-12-21T05:12:23Z,train,Tatra milk carton with a glass of milk
+83785219,rejected,,,,2026-12-21T05:12:24Z,train,Tatra milk cartons on an open cardboard box
+83785216,accepted,trash,J150,studio,2026-12-21T05:12:26Z,train,Tatra semi-skimmed milk 1 litre carton
+83785220,rejected,,,,2026-12-21T05:12:28Z,train,"Tatra milk cartons in a cardboard tray, from above"
+141243724,accepted,trash,J150,studio,2026-12-21T05:12:29Z,train,Two Tetra Classic tetrahedral milk cartons
+83785214,rejected,,,,2026-12-21T05:12:31Z,train,Tatra milk carton with a glass of milk
+6765583,rejected,,,,2026-12-21T05:12:36Z,train,Farmers Union chocolate milk carton

@@ -30,6 +30,7 @@ CLASS_TO_IDX = {c: i for i, c in enumerate(CLASSES)}
 
 TRASHNET_SPLITS = "data/splits_trashnet.csv"
 EXTRA_SPLITS = "data/splits_extra.csv"
+COMMONS_TRAIN_SPLITS = "data/splits_commons_train.csv"  # the Commons training pool (#42): train and val only
 # Pretrained ImageNet backbones that build_model() can start from. Each gets a new 6-class head.
 ARCHS = {
     "resnet18": (models.resnet18, models.ResNet18_Weights.DEFAULT),                 # 11.7M params, 1.8 GFLOPs
@@ -173,11 +174,13 @@ def read_split_file(path):
     return df[present].reset_index(drop=True)
 
 
-def load_splits():
-    """trashnet + RealWaste + TACO, with columns path, label, source, split."""
-    trashnet = read_split_file(TRASHNET_SPLITS).assign(source="trashnet")
-    extra = read_split_file(EXTRA_SPLITS)
-    return pd.concat([trashnet, extra], ignore_index=True)
+def load_splits(commons_train=False):
+    """trashnet + RealWaste + TACO, with columns path, label, source, split; with commons_train, also the Commons
+    training pool (#42), if it has been split."""
+    parts = [read_split_file(TRASHNET_SPLITS).assign(source="trashnet"), read_split_file(EXTRA_SPLITS)]
+    if commons_train and Path(COMMONS_TRAIN_SPLITS).exists():
+        parts.append(read_split_file(COMMONS_TRAIN_SPLITS))
+    return pd.concat(parts, ignore_index=True)
 
 
 def predict_all(model, df):
