@@ -89,6 +89,7 @@ python review_commons.py --export
 python prepare_own_photos.py ~/path/to/photos --country Australia
 python review_commons.py --own            # same page and keys
 python review_commons.py --own --captions # captions for the photos already reviewed (#46)
+python review_commons.py --own --ids 20261126193432,20261126193442   # only these photos, to check them again (#56)
 python review_commons.py --own --export   # -> data/own_photos/
 ```
 
