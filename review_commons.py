@@ -35,6 +35,12 @@ photos used to choose settings, such as the zero-shot weight of probe_siglip.py,
 belongs to the set it was first reviewed for (the `set` column of labels.csv: dev, or empty for the test set), so
 the test set never changes.
 
+With --train, the page shows the training pool (collect_commons.py --train, #42): drink cartons and cigarette
+packets whose authors have no photo on the test side. A photo of that pool always goes to the `train` set, whatever
+the mode it is reviewed in, and the training pool never shows with --dev. The photos Claude suggested rejecting are
+left out (press a to see them): they stay in candidates.csv only so that collect_commons.py does not fetch them again,
+and are never exported.
+
 With --own, the same page reviews our own photos (#15) instead, prepared by prepare_own_photos.py in
 data/own_candidates/; --own --export writes them to data/own_photos/.
 
@@ -49,12 +55,13 @@ With --rejected, the page shows the photos already rejected, to mark the litter 
 usage: python review_commons.py            open the review page on http://127.0.0.1:8765
        python review_commons.py --multiple confirm the photos suggested as several materials
        python review_commons.py --dev      review photos for the development set
+       python review_commons.py --train    review the training pool
        python review_commons.py --own      review our own photos (--own --export to export them)
        python review_commons.py --rejected look through the rejected photos again for several materials
        python review_commons.py --captions add captions to the photos already reviewed (with --own: ours)
        python review_commons.py --own --ids 20261126193432,20261126193442   only these photos
-       python review_commons.py --export   write the accepted photos to data/commons_large/ (test set) and
-                                           data/commons_dev/ (development set)
+       python review_commons.py --export   write the accepted photos to data/commons_large/ (test set),
+                                           data/commons_dev/ (development set) and data/commons_train/ (training)
 """
 import argparse
 import hashlib
@@ -74,12 +81,14 @@ DIR = Path("data/commons_candidates")
 CANDIDATES = DIR / "candidates.csv"
 LABELS = DIR / "labels.csv"
 SUGGESTIONS = DIR / "suggestions.csv"
-EXPORT = {"": Path("data/commons_large"), "dev": Path("data/commons_dev")}  # by the `set` column of labels.csv
+EXPORT = {"": Path("data/commons_large"), "dev": Path("data/commons_dev"), "train": Path("data/commons_train")}  # by the `set` column of labels.csv
 OWN_DIR, OWN_EXPORT = Path("data/own_candidates"), {"": Path("data/own_photos")}  # with --own
 LABEL_COLUMNS = ["id", "status", "label", "jcode", "setting", "reviewed_at", "set", "caption"]
+CANDIDATE_COLUMNS = ["id", "title", "source", "license", "artist", "query_category", "suggested_label",
+                     "suggested_jcode", "pool"]
 PORT = 8765
 FOCUS = ""  # "multiple" with --multiple: only the photos Claude suggested with that status; "dev" with --dev;
-# "rejected" with --rejected; "captions" with --captions; "ids" with --ids (only the photos in IDS)
+# "train" with --train; "rejected" with --rejected; "captions" with --captions; "ids" with --ids (only the photos in IDS)
 IDS = []
 
 
@@ -106,11 +115,10 @@ def save_label(row):
 
 
 def page_data():
-    cands = pd.read_csv(CANDIDATES, dtype=str).fillna("")
+    cands = pd.read_csv(CANDIDATES, dtype=str).reindex(columns=CANDIDATE_COLUMNS).fillna("")
     jlist = pd.read_csv("data/jlist.csv", dtype=str).fillna("")
     return dict(classes=CLASSES,
-                candidates=cands[["id", "title", "source", "license", "artist", "query_category",
-                                  "suggested_label", "suggested_jcode"]].to_dict("records"),
+                candidates=cands.to_dict("records"),
                 labels={r["id"]: r for r in load_labels().to_dict("records")},
                 suggestions=({r["id"]: r for r in pd.read_csv(SUGGESTIONS, dtype=str).fillna("").to_dict("records")}
                              if SUGGESTIONS.exists() else {}),
@@ -154,7 +162,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def export():
-    """Accepted photos -> data/commons_large/ (test set) or data/commons_dev/ (development set): <class>/<id>.jpg and
+    """Accepted photos -> data/commons_large/ (test), data/commons_dev/ (development) or data/commons_train/: <class>/<id>.jpg and
     sources.csv, in the format of the small sets."""
     cands = pd.read_csv(CANDIDATES, dtype=str).fillna("").set_index("id")
     for name, folder in EXPORT.items():
@@ -189,6 +197,7 @@ def main():
     mode.add_argument("--export", action="store_true", help="write the accepted photos to data/commons_large/")
     mode.add_argument("--multiple", action="store_true", help="only show the photos suggested as several materials")
     mode.add_argument("--dev", action="store_true", help="review photos for the development set")
+    mode.add_argument("--train", action="store_true", help="review the training pool")
     mode.add_argument("--rejected", action="store_true", help="look through the rejected photos again")
     mode.add_argument("--captions", action="store_true", help="add captions to the photos already reviewed")
     mode.add_argument("--ids", help="only these photos: ids separated by commas")
@@ -201,7 +210,7 @@ def main():
     if args.export:
         return export()
     global FOCUS
-    FOCUS = ("multiple" if args.multiple else "dev" if args.dev else "rejected" if args.rejected
+    FOCUS = ("multiple" if args.multiple else "dev" if args.dev else "train" if args.train else "rejected" if args.rejected
              else "captions" if args.captions else "ids" if args.ids else "")
     if args.ids:
         global IDS
@@ -293,6 +302,7 @@ async function load() {
     b.onclick = () => { cur.label = b.dataset.label; draw(); }; $("classes").append(b); });
   showAll = !["captions", "ids"].includes(D.focus) && !Object.keys(D.suggestions).length;
   if (D.focus === "dev") document.querySelector("header b").textContent = "Commons review: development set";
+  if (D.focus === "train") document.querySelector("header b").textContent = "Commons review: training pool";
   if (D.focus === "captions") document.querySelector("header b").textContent = "Review: captions";
   if (D.focus === "ids") document.querySelector("header b").textContent = `Review: ${D.ids.length} chosen photos`;
   i = firstTodo(); show();
@@ -304,7 +314,8 @@ async function load() {
 let showAll = false;
 const visible = c => { const l = D.labels[c.id], s = D.suggestions[c.id] || {};
   if (showAll) return true;
-  if (D.focus === "dev") return l ? l.set === "dev" : true;
+  if (D.focus === "dev") return c.pool !== "train" && (l ? l.set === "dev" : true);
+  if (D.focus === "train") return c.pool === "train" && (!!l || s.status !== "rejected");  // Claude's rejections hidden
   if (D.focus === "rejected") return !!l && l.status === "rejected";
   if (D.focus === "captions") return !!l && l.status !== "rejected";
   if (D.focus === "ids") return D.ids.includes(c.id);
@@ -320,7 +331,8 @@ function step(from, dir) {
 const firstTodo = () => { const k = D.candidates.findIndex(todo); return k < 0 ? i : k; };
 function show() {
   const c = D.candidates[i], l = D.labels[c.id], s = D.suggestions[c.id];
-  cur = l ? { label: l.label, jcode: l.jcode, setting: l.setting }
+  // a saved rejection has no class: changing it to accepted must start from the suggestion, not from an empty class
+  cur = l && l.status === "accepted" ? { label: l.label, jcode: l.jcode, setting: l.setting }
     : s && s.status === "accepted" ? { label: s.label, jcode: s.jcode, setting: s.setting }
     : { label: c.suggested_label, jcode: c.suggested_jcode.split(" ")[0] || "", setting: "" };
   // a query suggestion with several codes (e.g. "J7 J8") keeps them all as a hint, the first is pre-filled
@@ -353,9 +365,12 @@ async function decide(status, setting = "") {
   if (busy) return;
   busy = true;
   try {
-    // a photo stays in the set it was first reviewed for, so the test set never changes
-    const l = D.labels[D.candidates[i].id];
-    const row = { id: D.candidates[i].id, set: l ? l.set : D.focus === "dev" ? "dev" : "", status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "", caption: cur.caption.trim() };
+    // a photo stays in the set it was first reviewed for, so the test set never changes; the training pool's
+    // photos always go to training, as their authors were kept apart from the test side
+    const c = D.candidates[i], l = D.labels[c.id];
+    if (status === "accepted" && !cur.label && !confirm("Accept with no class?")) return;
+    const set = l ? l.set : c.pool === "train" ? "train" : D.focus === "dev" ? "dev" : "";
+    const row = { id: c.id, set, status, setting, label: status === "accepted" ? cur.label : "", jcode: status === "accepted" ? cur.jcode : "", caption: cur.caption.trim() };
     const r = await fetch("/label", { method: "POST", body: JSON.stringify(row) });
     if (!r.ok) { alert("Not saved: " + await r.text()); return; }
     D.labels[row.id] = row; checked.add(row.id);

@@ -11,7 +11,7 @@ data or a model trained on it (a published model, a demo, an app) should carry t
 | [trashnet](https://github.com/garythung/trashnet) | training, test | MIT | Gary Thung and Mindy Yang, 2016 |
 | [RealWaste](https://archive.ics.uci.edu/dataset/908/realwaste) | training, test | CC BY 4.0 | Single, S., Iranmanesh, S., & Raad, R. (2023). RealWaste [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5SS4G |
 | [TACO](http://tacodataset.org) | training, test | annotations CC BY 4.0; images under their own free licence (see below) | Proença, P. F., & Simões, P. (2020). TACO: Trash Annotations in Context for Litter Detection. arXiv:2003.06975 |
-| Wikimedia Commons photos | test only | per photo (CC0, public domain, CC BY, CC BY-SA) | per photo: title, author and licence in `data/commons_*/sources.csv` |
+| Wikimedia Commons photos | test; training for `data/commons_train/` only (#42) | per photo (CC0, public domain, CC BY, CC BY-SA) | per photo: title, author and licence in `data/commons_*/sources.csv` |
 
 TACO images: the licence of each image is in TACO's annotation file. Images with no licence entry are CC BY 4.0
 by default (715 of 1,500); 466 come from OpenLitterMap under the ODbL ("© OpenLitterMap & Contributors") and 319

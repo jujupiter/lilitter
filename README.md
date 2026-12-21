@@ -25,16 +25,16 @@ with no class far below the others. Every test set is still reported, including 
 |---|---|---|---|
 | `common.py` | Shared code: classes, transforms, dataset, models (`ARCHS`), checkpoints, batch prediction, file paths | | |
 | `download_data.sh` | Download trashnet | | `data/trashnet/` |
-| `split.py` | Split trashnet 70/15/15 | `data/trashnet/` | `data/splits_trashnet.csv` |
+| `split.py` | Split trashnet 70/15/15; with `--commons-train`, the Commons training pool into train/val by author | `data/trashnet/`, `data/commons_train/` | `data/splits_trashnet.csv`, `data/splits_commons_train.csv` |
 | `download_commons.py` | Download the Wikimedia Commons test photos (40 + 537), with fallbacks (see below) | `data/commons_*/sources.csv` | `data/commons_*/` |
 | `prepare_extra_data.py` | Download RealWaste and TACO, map them to the 6 classes, split them | | `data/realwaste/`, `data/taco/`, `data/splits_extra.csv` |
 | `train_mixed.py` | Train a model (`--arch`, ResNet-50 by default) on trashnet + RealWaste + TACO from ImageNet weights, every batch mixing the three | both splits files | `models/<arch>_mixed.pth` |
 | `benchmark.py` | Score checkpoints on every test set, with a confusion matrix per test set | splits files, `data/commons_*` | `results/benchmark_<model>.csv` |
-| `probe_siglip.py` | Train a 6-class head on SigLIP's frozen image encoder (linear probe), then score every test set from the cached features | splits files, `data/commons_*` | `models/features_siglip_base.pt` (cache), `models/siglip_base_probe.pth`, `results/benchmark_siglip_base_probe.csv` |
+| `probe_siglip.py` | Train a 6-class head on SigLIP's frozen image encoder (linear probe), on the three sources and the Commons training pool, then score every test set from the cached features | splits files, `data/commons_*` | `models/features_siglip_base.pt` (cache), `models/siglip_base_probe.pth`, `results/benchmark_siglip_base_probe.csv` |
 | `zero_shot.py` | Score a CLIP or SigLIP model on every test set with no training: it picks the class whose description fits best | splits files, `data/commons_*` | `results/benchmark_zeroshot_<model>.csv` |
 | `predict.py` | Classify your own images (top 3) | a checkpoint | |
 | `collect_commons.py` | Collect candidate photos from Commons by J-code: product categories for the test set, litter searches (`--queries`) for the development set | `data/commons_queries.csv` or `data/commons_dev_queries.csv`, `data/jlist.csv` | `data/commons_candidates/` |
-| `review_commons.py` | Review those candidates in the browser (class, J-code, studio or outdoor), then export them | `data/commons_candidates/` (with `suggestions.csv` if present) | `labels.csv`, `data/commons_large/`, `data/commons_dev/`; with `--own`, `data/own_photos/` |
+| `review_commons.py` | Review those candidates in the browser (class, J-code, studio or outdoor), then export them | `data/commons_candidates/` (with `suggestions.csv` if present) | `labels.csv`, `data/commons_large/`, `data/commons_dev/`, `data/commons_train/`; with `--own`, `data/own_photos/` |
 | `prepare_own_photos.py` | Prepare our own photos (#15) for review: upright, scaled-down copies with no metadata (no GPS), the country given by hand | a local folder of photos | `data/own_candidates/` |
 | `.github/workflows/photo-reminder.yml` | Comment on #15 every morning, as a reminder to photograph litter | | a comment on #15 |
 
@@ -50,9 +50,14 @@ with no class far below the others. Every test set is still reported, including 
 | `data/commons_large/` | 537 reviewed Commons photos (345 studio, 192 outdoor), with class, J-code and setting | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 | `data/own_photos/` | Our own photos (#15): 333 outdoor photos taken in Australia, with class, J-code and caption; test only | ours (author and licence to be chosen) | `sources.csv` only; originals kept locally |
 | `data/commons_dev/` | Development set: more reviewed Commons photos, used to choose settings (never to train or test) | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
+| `data/commons_train/` | Training pool (#42): 160 reviewed Commons photos of cigarette packets and drink cartons, all trash; no author also in a Commons test or development set | per photo, in `sources.csv` | `sources.csv` only, `download_commons.py` |
 
 Every source has its own train/val/test split. TACO crops from the same photo stay in the same split.
-The Commons sets are only used for testing, never for training.
+The Commons sets are only used for testing (and the development set for choosing settings), except the training pool
+`data/commons_train/` (#42): cigarette packets and drink cartons, which no other source has. Its authors have no photo
+in any Commons test or development set, as a photographer's series are near-duplicates. It is split by author
+(`split.py --commons-train`), into train and val only. In `probe_siglip.py` each of its photos weighs as much as a
+trashnet photo, and it is left out of the mean validation accuracy that chooses C, as its photos are all trash.
 
 The Commons photos are not stored in git. Their `sources.csv` records each photo's title, licence, author
 (to credit them), the thumbnail used and checksums. `download_commons.py` tries the recorded thumbnail URL,
@@ -79,6 +84,7 @@ python review_commons.py --export   # accepted photos -> data/commons_large/ (te
 python review_commons.py --multiple # confirm the photos suggested as several materials (for detection, #10)
 python review_commons.py --dev      # review every photo not reviewed yet, for the development set
 python review_commons.py --rejected # look through the rejected photos again, to mark scenes with several materials (m)
+python review_commons.py --train    # the training pool (#42), without the photos Claude suggested rejecting
 
 # development set: litter searches rather than product categories
 python collect_commons.py --queries data/commons_dev_queries.csv
@@ -192,12 +198,13 @@ Keep the notebook private, or delete `data/` at the end of the run before making
 bash download_data.sh
 python split.py
 python prepare_extra_data.py          # ~700 MB RealWaste zip + ~1,000 TACO photos
-python download_commons.py            # 577 test photos, about 120 MB
+python download_commons.py            # the Commons test, development and training photos
+python split.py --commons-train       # the Commons training pool: train/val by author
 
 # Training
 python train_mixed.py                 # trashnet + RealWaste + TACO -> models/resnet50_mixed.pth
 python train_mixed.py --arch resnet18 # any model from ARCHS in common.py
-python probe_siglip.py                # SigLIP encoder frozen, head only -> models/siglip_base_probe.pth
+python probe_siglip.py                # SigLIP encoder frozen, head only -> models/siglip_base_probe.pth (with the Commons pool if split)
 python probe_siglip.py --zero-shot-weight 0.5   # half probe, half zero-shot head -> models/siglip_base_probe_zs50.pth
 python probe_siglip.py --arch siglip_large --zero-shot-weight dev   # SigLIP-large -> models/siglip_large_probe_zsdev.pth
 

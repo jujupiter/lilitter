@@ -1,4 +1,5 @@
-"""Linear probe on SigLIP: keep its image encoder frozen and train only a 6-class head on trashnet + RealWaste + TACO.
+"""Linear probe on SigLIP: keep its image encoder frozen and train only a 6-class head on trashnet + RealWaste + TACO,
+and the Commons training pool (data/splits_commons_train.csv, #42: drink cartons and cigarette packets) if split.
 
 Zero-shot SigLIP beats every fully trained model on the Commons photos (#5): training the whole network overwrites the
 general knowledge that unfamiliar photos need. A head on frozen features keeps that knowledge, and costs one pass of
@@ -68,10 +69,13 @@ def encode(model, paths, cache_path):
 
 
 def source_weights(sources):
-    """Each source weighs in the loss as its share of a train_mixed.py batch, whatever its number of images."""
+    """Each source weighs in the loss as its share of a train_mixed.py batch, whatever its number of images. The
+    Commons training pool (#42) is not in the batch mix: each of its photos weighs as much as a trashnet photo (one
+    object, clearly shown), so its weight grows with its size."""
     counts = sources.value_counts()
     share = {s: k / sum(BATCH_MIX.values()) for s, k in BATCH_MIX.items()}
-    return sources.map(lambda s: share[s] / counts[s]).to_numpy() * len(sources)
+    per_image = {s: share[s] / counts[s] for s in share if s in counts}
+    return sources.map(lambda s: per_image.get(s, per_image["trashnet"])).to_numpy() * len(sources)
 
 
 def main():
@@ -89,7 +93,7 @@ def main():
     out = Path(f"models/{ARCH}_probe{suffix}.pth")
     out_csv = Path(f"results/benchmark_{ARCH}_probe{suffix}.csv")
 
-    df = load_splits()
+    df = load_splits(commons_train=True)
     bench = benchmarks()
     if args.limit:
         df = df.groupby(["source", "split"]).head(args.limit)
@@ -116,9 +120,11 @@ def main():
         for c in C_GRID:
             clf = LogisticRegression(C=c, max_iter=5000).fit(x_train, y_train, sample_weight=weights)
             acc = val.assign(ok=clf.predict(x_val) == val.label.map(CLASS_TO_IDX)).groupby("source").ok.mean()
-            print(f"C {c:>5} | val acc " + " ".join(f"{s} {a:.3f}" for s, a in acc.items()) + f" | mean {acc.mean():.3f}")
-            if best is None or acc.mean() > best[0]:
-                best = (acc.mean(), c, clf)
+            # the Commons pool's val photos are all trash: shown, but C is chosen on the three sources with every class
+            mean = acc[acc.index.isin(BATCH_MIX)].mean()
+            print(f"C {c:>5} | val acc " + " ".join(f"{s} {a:.3f}" for s, a in acc.items()) + f" | mean {mean:.3f}")
+            if best is None or mean > best[0]:
+                best = (mean, c, clf)
         _, c, clf = best
         print(f"Best: C {c}, mean val acc {best[0]:.4f}")
 

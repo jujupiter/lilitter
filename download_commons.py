@@ -28,7 +28,7 @@ from pathlib import Path
 import pandas as pd
 from PIL import Image
 
-FOLDERS = ["data/commons_studio", "data/commons_outdoor", "data/commons_large", "data/commons_dev"]
+FOLDERS = ["data/commons_studio", "data/commons_outdoor", "data/commons_large", "data/commons_dev", "data/commons_train"]
 # Wikimedia refuses requests whose user agent has no contact information
 USER_AGENT = "lilitter/0.1 (https://github.com/jujupiter/lilitter)"
 API = "https://commons.wikimedia.org/w/api.php"
