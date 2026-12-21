@@ -79,6 +79,7 @@ python review_commons.py --export   # accepted photos -> data/commons_large/ (te
 python review_commons.py --multiple # confirm the photos suggested as several materials (for detection, #10)
 python review_commons.py --dev      # review every photo not reviewed yet, for the development set
 python review_commons.py --rejected # look through the rejected photos again, to mark scenes with several materials (m)
+python review_commons.py --train    # the training pool (#42), without the photos Claude suggested rejecting
 
 # development set: litter searches rather than product categories
 python collect_commons.py --queries data/commons_dev_queries.csv

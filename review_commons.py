@@ -37,7 +37,9 @@ the test set never changes.
 
 With --train, the page shows the training pool (collect_commons.py --train, #42): drink cartons and cigarette
 packets whose authors have no photo on the test side. A photo of that pool always goes to the `train` set, whatever
-the mode it is reviewed in, and the training pool never shows with --dev.
+the mode it is reviewed in, and the training pool never shows with --dev. The photos Claude suggested rejecting are
+left out (press a to see them): they stay in candidates.csv only so that collect_commons.py does not fetch them again,
+and are never exported.
 
 With --own, the same page reviews our own photos (#15) instead, prepared by prepare_own_photos.py in
 data/own_candidates/; --own --export writes them to data/own_photos/.
@@ -313,7 +315,7 @@ let showAll = false;
 const visible = c => { const l = D.labels[c.id], s = D.suggestions[c.id] || {};
   if (showAll) return true;
   if (D.focus === "dev") return c.pool !== "train" && (l ? l.set === "dev" : true);
-  if (D.focus === "train") return c.pool === "train";
+  if (D.focus === "train") return c.pool === "train" && (!!l || s.status !== "rejected");  // Claude's rejections hidden
   if (D.focus === "rejected") return !!l && l.status === "rejected";
   if (D.focus === "captions") return !!l && l.status !== "rejected";
   if (D.focus === "ids") return D.ids.includes(c.id);
