@@ -78,8 +78,17 @@ def suggested_label(jcodes, materials):
 
 
 def api(**params):
+    """One API call. A busy or rate-limited answer is retried a few times, then stops the script, rather than being
+    read as "no results"."""
     params.update(format="json")
-    return json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+    for wait in (30, 60, 120, None):
+        r = json.loads(fetch(API + "?" + urllib.parse.urlencode(params)))
+        if "error" not in r:
+            return r
+        if wait is None:
+            raise RuntimeError(f"Commons API: {r['error'].get('info', r['error'])}")
+        print(f"Commons API: {r['error'].get('info', '')} Retrying in {wait} s.")
+        time.sleep(wait)
 
 
 def category_files(category, depth):
@@ -133,7 +142,7 @@ def file_infos(ids):
         if not page.get("imageinfo"):
             continue
         info = page["imageinfo"][0]
-        meta = info.get("extmetadata", {})
+        meta = info.get("extmetadata") or {}  # an empty one comes as a list
         yield dict(id=page["pageid"], title=page["title"][5:], mime=info["mime"], width=info["width"],
                    height=info["height"], license=plain(meta.get("LicenseShortName", {}).get("value")),
                    artist=plain(meta.get("Artist", {}).get("value")) or plain(meta.get("Credit", {}).get("value")),

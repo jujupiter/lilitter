@@ -8,3 +8,11 @@ J152,,"""cigarette pack"" -museum",,200
 J152,,"""empty cigarette pack""",,200
 J150 J151,,"""drink carton""",,200
 J150,,"""milk carton"" -museum",,200
+J150 J151,Gable-top food and drink cartons,,2,200
+J150 J151,Tetrahedral food and drink paper cartons,,1,100
+J150 J151,Beverage paper cartons,,1,200
+J150 J151,,"""tetra pak"" -factory -logo",,150
+J150 J151,,"""tetrapak""",,100
+J150,,"""carton of milk""",,100
+J150,,Milchkarton,,100
+J151,,Saftkarton,,100

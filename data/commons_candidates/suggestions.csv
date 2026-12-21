@@ -2693,3 +2693,115 @@ id,status,label,jcode,setting,confidence,reason,caption
 161941065,rejected,,,,high,unrelated scene (search noise),
 163461959,rejected,,,,high,unrelated scene (search noise),
 163974415,rejected,,,,high,unrelated scene (search noise),
+204095390,multiple,,,,high,carton and a metal can,Arla milk carton next to a drink can on a table
+6275443,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+131449793,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+2516268,multiple,,,,high,"carton, plastic bag and food",Koldskål carton with a bag of biscuits and a bowl
+102333510,accepted,trash,J151,studio,high,"single carton, clear","Oatly oat drink carton, side view"
+102333496,accepted,trash,J151,studio,high,"single carton, clear",Oatly Barista oat drink carton
+115298607,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202167809,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+100369567,accepted,trash,J151,studio,medium,several cartons of one kind,Three Oatly oat drink cartons stacked
+145227827,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+102333370,accepted,trash,J151,studio,high,"single carton, clear",Oatly Barista oat drink carton
+155892104,accepted,trash,J150,studio,high,"single carton, clear",Arla filmjölk (soured milk) 1 litre carton
+204095283,multiple,,,,high,carton and a glass bottle,Arla milk carton next to a glass bottle
+17693386,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+5366439,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+55705500,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17684428,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17737480,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+43144743,accepted,trash,J150,studio,medium,"museum display, but the carton is the clear subject",Tetra Classic tetrahedral milk carton on display
+43144744,accepted,trash,,studio,medium,"two cartons, milk and non-milk: J-code left empty","Two Tetra Classic tetrahedral cartons, milk and juice"
+17693114,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17711329,accepted,trash,J151,studio,high,"single carton, clear",Tetra Classic tetrahedral coffee cream carton
+145963037,rejected,,,,high,"water cartons in a train, cluttered",
+184505694,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+101350064,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+80028202,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+138699366,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+14677813,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+68053257,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+195816593,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202833293,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+36712929,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+101317202,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17693695,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202711746,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+126280335,accepted,trash,J150,studio,high,"single carton, clear",Chocomel chocolate milk carton
+14678009,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+50128864,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+191384408,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+14677760,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+40304542,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+126280337,accepted,trash,J150,studio,high,"single carton, clear","Chocomel chocolate milk carton, back"
+112093143,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17739605,rejected,,,,high,"blank carton prototypes, many items",
+25595383,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+54184547,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+126280338,accepted,trash,J150,studio,high,"single carton, clear","Chocomel chocolate milk carton, side"
+126280334,accepted,trash,J150,studio,medium,close-up of the top only,Top of a Chocomel chocolate milk carton with its cap
+1628201,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+14674347,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+44544118,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202711750,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+148178169,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202711764,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+1849728,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+112093142,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17692696,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+14530381,accepted,trash,J151,outdoor,medium,"several cartons of one kind, staged outdoors",Olive oil and rapeseed oil cartons on a tree stump
+2493181,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+19381016,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+70455581,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+122628650,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17739671,rejected,,,,high,collage of many cartons,
+148178168,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+123434220,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+101317219,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17711824,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+126280339,accepted,trash,J150,studio,high,"single carton, clear",Chocomel chocolate milk carton
+126280336,accepted,trash,J150,studio,high,"single carton, clear",Chocomel chocolate milk carton
+14674281,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+133981856,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+73650003,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+108401048,rejected,,,,high,"bag for paper collection, not a carton",
+4945186,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+101320367,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+202711759,rejected,,,,high,"several cartons and a person, trade fair",
+54125102,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+17693594,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+164639120,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+75567746,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+97996558,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+97996553,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+97996547,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+97996563,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+164732737,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+83785217,multiple,,,,high,cartons and a cardboard tray,Tatra milk cartons in a cardboard tray
+83785215,multiple,,,,high,carton and a glass,Tatra milk carton with a glass of milk
+83785219,multiple,,,,high,cartons and a cardboard box,Tatra milk cartons on an open cardboard box
+101320361,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+83785216,accepted,trash,J150,studio,high,"single carton, clear",Tatra semi-skimmed milk 1 litre carton
+147084535,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+164639118,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+147084556,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+83785220,multiple,,,,high,cartons and a cardboard tray,"Tatra milk cartons in a cardboard tray, from above"
+56173789,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+141243724,accepted,trash,J150,studio,high,"single carton, clear",Two Tetra Classic tetrahedral milk cartons
+147084534,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+147084536,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+83785214,multiple,,,,high,carton and a glass,Tatra milk carton with a glass of milk
+77783348,rejected,,,,high,food is the subject,
+174154749,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+2133862,rejected,,,,high,food is the subject,
+133920713,rejected,,,,high,"old photo, carton tiny",
+54094754,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+115909772,rejected,,,,high,giant carton sculpture,
+66732569,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+174154106,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+63807740,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+3037972,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+6765583,accepted,trash,J150,studio,high,"single carton, clear",Farmers Union chocolate milk carton
+75763481,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
+56546874,rejected,,,,high,"no carton as the subject (building, people, shelf, art or unrelated)",
